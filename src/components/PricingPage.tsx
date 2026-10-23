@@ -3,6 +3,7 @@ import './PricingPage.css'
 import Header from './Header'
 import Footer from './Footer'
 import SEO from './SEO'
+import { Editable, EditableImage } from './ContentContext'
 
 const plans = [
   {
@@ -180,24 +181,24 @@ function PricingPage() {
 
       {/* ── Pricing Cards ── */}
       <section className="pricing-section" data-animate>
-        <h2 className="pricing-section-heading">Alege planul potrivit pentru afacerea ta</h2>
-        <p className="pricing-section-sub">Fără costuri ascunse. Poți schimba planul oricând.</p>
+        <h2 className="pricing-section-heading"><Editable id="pricing.hero.title" defaultText="Alege planul potrivit pentru afacerea ta" /></h2>
+        <p className="pricing-section-sub"><Editable id="pricing.hero.sub" defaultText="Fără costuri ascunse. Poți schimba planul oricând." /></p>
         <div className="pricing-cards" data-stagger>
           {plans.map(plan => (
             <div key={plan.id} className={`pricing-card${plan.featured ? ' pricing-card--featured' : ''}`}>
-              {plan.featured && <div className="pricing-badge">⭐ Cel mai popular</div>}
-              <img src={plan.card} alt="" className="pricing-card-bg" />
+              {plan.featured && <div className="pricing-badge">⭐ <Editable id="pricing.badge" defaultText="Cel mai popular" /></div>}
+              <EditableImage id={`pricing.plan.${plan.id}.img`} src={plan.card} alt="" className="pricing-card-bg" />
               <div className="pricing-card-content">
-                <h2 className="pricing-card-name">{plan.name}</h2>
-                <p className="pricing-card-tagline">{plan.tagline}</p>
+                <h2 className="pricing-card-name"><Editable id={`pricing.plan.${plan.id}.name`} defaultText={plan.name} /></h2>
+                <p className="pricing-card-tagline"><Editable id={`pricing.plan.${plan.id}.tagline`} defaultText={plan.tagline} /></p>
                 <div className="pricing-card-price">
-                  <span className="pricing-price-amount">{plan.price}</span>
-                  <span className="pricing-price-period">{plan.period}</span>
+                  <span className="pricing-price-amount"><Editable id={`pricing.plan.${plan.id}.price`} defaultText={plan.price} /></span>
+                  <span className="pricing-price-period"><Editable id={`pricing.plan.${plan.id}.period`} defaultText={plan.period} /></span>
                 </div>
                 <ul className="pricing-features">
                   {plan.features.map((f, i) => (
                     <li key={i} className="pricing-feature-item">
-                      <span>{f}</span>
+                      <span><Editable id={`pricing.plan.${plan.id}.f.${i}`} defaultText={f} /></span>
                       <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                         <path d="M3 8L6.5 11.5L13 4.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                       </svg>
@@ -205,7 +206,7 @@ function PricingPage() {
                   ))}
                 </ul>
                 <a href="https://wa.me/40751088772?text=Bună! Vreau să încep să folosesc RSistems." className="pricing-btn" target="_blank" rel="noopener noreferrer">
-                  Începe acum
+                  <Editable id="pricing.plan.btn" defaultText="Începe acum" />
                   <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                     <path d="M3 8H13M13 8L8.5 3.5M13 8L8.5 12.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                   </svg>
@@ -225,16 +226,16 @@ function PricingPage() {
       {/* ── Comparison Table ── */}
       <section className="cmp-section" data-animate>
         <div className="cmp-section-intro">
-          <h2 className="cmp-section-heading">Comparație completă a planurilor</h2>
-          <p className="cmp-section-sub">Descoperă funcționalitățile incluse în fiecare plan și alege soluția potrivită pentru afacerea ta.</p>
+          <h2 className="cmp-section-heading"><Editable id="pricing.cmp.title" defaultText="Comparație completă a planurilor" /></h2>
+          <p className="cmp-section-sub"><Editable id="pricing.cmp.sub" defaultText="Descoperă funcționalitățile incluse în fiecare plan și alege soluția potrivită pentru afacerea ta." /></p>
         </div>
         <div className="cmp-table" data-cmp-table>
           {/* Header row */}
           <div className="cmp-header">
-            <div className="cmp-header-title">POS intuitiv pentru vânzări rapide</div>
-            <div className="cmp-header-col">Basic</div>
-            <div className="cmp-header-col">Professional</div>
-            <div className="cmp-header-col">Enterprise</div>
+            <div className="cmp-header-title"><Editable id="pricing.cmp.headtitle" defaultText="POS intuitiv pentru vânzări rapide" /></div>
+            <div className="cmp-header-col"><Editable id="pricing.cmp.col.1" defaultText="Basic" /></div>
+            <div className="cmp-header-col"><Editable id="pricing.cmp.col.2" defaultText="Professional" /></div>
+            <div className="cmp-header-col"><Editable id="pricing.cmp.col.3" defaultText="Enterprise" /></div>
           </div>
 
           {/* Accordion sections */}
@@ -259,7 +260,7 @@ function PricingPage() {
                 >
                   <div className="cmp-accordion-left">
                     <img src={`/img/${firstWord}.svg`} alt="" className="cmp-accordion-icon" />
-                    <span>{section.title}</span>
+                    <span><Editable id={`pricing.cmp.${idx}.title`} defaultText={section.title} /></span>
                   </div>
                   <svg className={`cmp-chevron${isOpen ? ' cmp-chevron--open' : ''}`} width="16" height="16" viewBox="0 0 16 16" fill="none">
                     <path d="M3 6L8 11L13 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
@@ -274,7 +275,7 @@ function PricingPage() {
                         className="cmp-feature-row"
                         style={{ '--fi': fi } as React.CSSProperties}
                       >
-                        <div className="cmp-feature-name">{f.name}</div>
+                        <div className="cmp-feature-name"><Editable id={`pricing.cmp.${idx}.f.${fi}`} defaultText={f.name} /></div>
                         <div className="cmp-feature-col">{f.basic ? <Checkmark /> : null}</div>
                         <div className="cmp-feature-col">{f.pro ? <Checkmark /> : null}</div>
                         <div className="cmp-feature-col">{f.enterprise ? <Checkmark /> : null}</div>
@@ -291,20 +292,19 @@ function PricingPage() {
       {/* ── CTA Banner ── */}
       <section className="pricing-cta" data-animate>
         <div className="pricing-cta-left">
-          <h2 className="pricing-cta-heading">Gata să controlați tot lanțul dintr-un singur sistem?</h2>
+          <h2 className="pricing-cta-heading"><Editable id="pricing.cta.title" defaultText="Gata să controlați tot lanțul dintr-un singur sistem?" /></h2>
           <p className="pricing-cta-desc">
-            Cere o demonstrație personalizată pentru lanțuri de restaurante.
-            Vă arătăm exact cum RSistems va reduce costurile și va crește profitul fiecărei locații.
+            <Editable id="pricing.cta.desc" defaultText="Cere o demonstrație personalizată pentru lanțuri de restaurante. Vă arătăm exact cum RSistems va reduce costurile și va crește profitul fiecărei locații." />
           </p>
           <a href="https://wa.me/40751088772?text=Bun%C4%83!%20Vreau%20s%C4%83%20%C3%AEncep%20s%C4%83%20folosesc%20RSistems." className="pricing-cta-btn" target="_blank" rel="noopener noreferrer">
-            Începe acum
+            <Editable id="pricing.cta.btn" defaultText="Începe acum" />
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
               <path d="M3 8H13M13 8L8.5 3.5M13 8L8.5 12.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
           </a>
         </div>
         <div className="pricing-cta-right">
-          <img src="/img/ecran.svg" alt="" className="pricing-cta-img" />
+          <EditableImage id="pricing.cta.img" src="/img/ecran.svg" alt="" className="pricing-cta-img" />
         </div>
       </section>
 

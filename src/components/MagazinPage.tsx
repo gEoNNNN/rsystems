@@ -4,17 +4,9 @@ import './MagazinPage.css'
 import Header from './Header'
 import Footer from './Footer'
 import SEO from './SEO'
-import { CATEGORY_MAP, type Product } from './productsData'
+import { CATEGORY_MAP, ACTIVE_CATEGORY_SLUGS, type Product } from './productsData'
 import { useAuth } from './AuthContext'
-
-const ACTIVE_CATEGORY_SLUGS = [
-  'pos-pc',
-  'imprimante',
-  'cantare-comerciale',
-  'scanare-coduri-de-bare',
-  'sistem-numarare-vizitatori',
-  'case-de-autoservire',
-]
+import { useContent, Editable, EditableImage } from './ContentContext'
 
 function MagazinPage() {
   const [selectedCategory, setSelectedCategory] = useState<string>('toate')
@@ -31,13 +23,9 @@ function MagazinPage() {
     return () => observer.disconnect()
   }, [])
 
-  const allProducts: (Product & { categorySlug: string })[] = []
-  ACTIVE_CATEGORY_SLUGS.forEach(slug => {
-    const cat = CATEGORY_MAP[slug]
-    if (cat) {
-      cat.products.forEach(p => allProducts.push({ ...p, categorySlug: slug }))
-    }
-  })
+  const { getAllProducts, getCategoryProducts } = useContent()
+
+  const allProducts = getAllProducts(ACTIVE_CATEGORY_SLUGS)
 
   const filteredProducts = allProducts.filter(p => {
     if (selectedCategory !== 'toate' && p.categorySlug !== selectedCategory) return false
@@ -57,24 +45,24 @@ function MagazinPage() {
         <div className="magazin-hero-overlay" />
         <img src="/img/tip-bg.svg" alt="" className="magazin-hero-bg" />
         <div className="magazin-hero-content">
-          <h1 className="magazin-hero-title">Magazin RSistems</h1>
-          <p className="magazin-hero-subtitle">Echipamente performante pentru restaurante eficiente.</p>
+          <h1 className="magazin-hero-title"><Editable id="shop.hero.title" defaultText="Magazin RSistems" /></h1>
+          <p className="magazin-hero-subtitle"><Editable id="shop.hero.subtitle" defaultText="Echipamente performante pentru restaurante eficiente." /></p>
           <div className="magazin-hero-features">
             <div className="magazin-hero-feature">
               <img src="/img/comenzi.svg" alt="Livrare" />
-              <span>Livrare rapidă</span>
+              <span><Editable id="shop.hero.f1" defaultText="Livrare rapidă" /></span>
             </div>
             <div className="magazin-hero-feature">
               <img src="/img/rapoarte.svg" alt="Compatibile" />
-              <span>Compatibile cu soluțiile RSistems</span>
+              <span><Editable id="shop.hero.f2" defaultText="Compatibile cu soluțiile RSistems" /></span>
             </div>
             <div className="magazin-hero-feature">
               <img src="/img/suport.svg" alt="Suport" />
-              <span>Suport tehnic operațional</span>
+              <span><Editable id="shop.hero.f3" defaultText="Suport tehnic operațional" /></span>
             </div>
             <div className="magazin-hero-feature">
               <img src="/img/optimizare.svg" alt="Flexibilitate" />
-              <span>Plată flexibilă</span>
+              <span><Editable id="shop.hero.f4" defaultText="Plată flexibilă" /></span>
             </div>
           </div>
         </div>
@@ -83,7 +71,7 @@ function MagazinPage() {
       <div className="magazin-body">
         <aside className="magazin-sidebar">
           <div className="magazin-sidebar-box">
-            <h3 className="magazin-sidebar-title">Categorii de produse</h3>
+            <h3 className="magazin-sidebar-title"><Editable id="shop.sidebar.title" defaultText="Categorii de produse" /></h3>
             <ul className="magazin-sidebar-list">
               <li>
                 <button
@@ -92,7 +80,7 @@ function MagazinPage() {
                 >
                   <span className="magazin-sidebar-cat-label">
                     <img src="/img/iPOS.svg" alt="" className="magazin-sidebar-cat-icon" />
-                    Toate produsele
+                    <Editable id="shop.sidebar.all" defaultText="Toate produsele" />
                   </span>
                   <span className="magazin-sidebar-count">{allProducts.length}</span>
                 </button>
@@ -108,9 +96,9 @@ function MagazinPage() {
                     >
                       <span className="magazin-sidebar-cat-label">
                         <img src={cat.icon} alt="" className="magazin-sidebar-cat-icon" />
-                        {cat.label}
+                        <Editable id={`shop.category.${catSlug}`} defaultText={cat.label} />
                       </span>
-                      <span className="magazin-sidebar-count">{cat.products.length}</span>
+                      <span className="magazin-sidebar-count">{getCategoryProducts(catSlug).length}</span>
                     </button>
                   </li>
                 )
@@ -120,15 +108,15 @@ function MagazinPage() {
 
           <div className="magazin-sidebar-box">
             <div className="magazin-help-icon">💬</div>
-            <h3 className="magazin-help-title">Ai nevoie de ajutor?</h3>
-            <p className="magazin-help-text">Echipa noastră te ajută să alegi produsele potrivite pentru afacerea ta.</p>
+            <h3 className="magazin-help-title"><Editable id="shop.help.title" defaultText="Ai nevoie de ajutor?" /></h3>
+            <p className="magazin-help-text"><Editable id="shop.help.text" defaultText="Echipa noastră te ajută să alegi produsele potrivite pentru afacerea ta." /></p>
             <a
               href="https://wa.me/40751088772?text=Bună! Am nevoie de ajutor."
               target="_blank"
               rel="noopener noreferrer"
               className="magazin-help-btn"
             >
-              Contactează-ne
+              <Editable id="shop.help.btn" defaultText="Contactează-ne" />
             </a>
           </div>
         </aside>
@@ -159,7 +147,7 @@ function MagazinPage() {
 
           {filteredProducts.length === 0 && (
             <div className="magazin-no-results">
-              <p>Nu am găsit produse care să corespundă criteriilor tale.</p>
+              <p><Editable id="shop.noresults" defaultText="Nu am găsit produse care să corespundă criteriilor tale." /></p>
             </div>
           )}
         </main>
@@ -167,9 +155,9 @@ function MagazinPage() {
 
       <section className="magazin-cta" data-animate>
         <div className="magazin-cta-content">
-          <h2 className="magazin-cta-title">Nu ești sigur ce echipamente ai nevoie?</h2>
+          <h2 className="magazin-cta-title"><Editable id="shop.cta.title" defaultText="Nu ești sigur ce echipamente ai nevoie?" /></h2>
           <p className="magazin-cta-text">
-            Echipa noastră te ajută să alegi soluția perfectă pentru afacerea ta și îți oferă o ofertă personalizată.
+            <Editable id="shop.cta.text" defaultText="Echipa noastră te ajută să alegi soluția perfectă pentru afacerea ta și îți oferă o ofertă personalizată." />
           </p>
           <a
             href="https://wa.me/40751088772?text=Bună! Vreau o ofertă personalizată."
@@ -177,7 +165,7 @@ function MagazinPage() {
             rel="noopener noreferrer"
             className="magazin-cta-btn"
           >
-            Solicită ofertă
+            <Editable id="shop.cta.btn" defaultText="Solicită ofertă" />
           </a>
         </div>
       </section>
@@ -189,8 +177,10 @@ function MagazinPage() {
 
 function ProductCard({ product, categorySlug, isPartner }: { product: Product; categorySlug: string; isPartner: boolean }) {
   const [imgIdx, setImgIdx] = useState(0)
-  const img = product.images?.[imgIdx] || '/img/blogph.svg'
-  const desc = product.description?.slice(0, 90) + (product.description?.length > 90 ? '…' : '')
+  const { get } = useContent()
+  const img = get(`product.${product.slug}.img.${imgIdx}`, product.images?.[imgIdx] || '/img/blogph.svg')
+  const descFull = get(`product.${product.slug}.description`, product.description ?? '')
+  const desc = descFull.slice(0, 90) + (descFull.length > 90 ? '…' : '')
 
   return (
     <Link
@@ -200,23 +190,23 @@ function ProductCard({ product, categorySlug, isPartner }: { product: Product; c
       onMouseLeave={() => setImgIdx(0)}
     >
       <div className="magazin-card-img-wrap">
-        <img src={img} alt={product.title} className="magazin-card-img" />
+        <EditableImage id={`product.${product.slug}.img.${imgIdx}`} src={img} alt={product.title} className="magazin-card-img" />
         {product.stock_status && (
           <span className={`magazin-stock ${product.stock_status === 'In stoc' ? 'in' : 'out'}`}>
-            {product.stock_status}
+            <Editable id={`product.${product.slug}.stock`} defaultText={product.stock_status} />
           </span>
         )}
       </div>
       <div className="magazin-card-body">
-        {product.category && <span className="magazin-card-tag">{product.category}</span>}
-        <h3 className="magazin-card-title">{product.title}</h3>
+        {product.category && <span className="magazin-card-tag"><Editable id={`product.${product.slug}.category`} defaultText={product.category} /></span>}
+        <h3 className="magazin-card-title"><Editable id={`product.${product.slug}.title`} defaultText={product.title} /></h3>
         <p className="magazin-card-desc">{desc}</p>
         <div className="magazin-card-footer">
-          <button className="magazin-card-btn-details">Vezi detalii</button>
+          <button className="magazin-card-btn-details"><Editable id="shop.card.details" defaultText="Vezi detalii" /></button>
           {isPartner ? (
-            <div className="magazin-card-price">{product.price || '1 RON'}</div>
+            <div className="magazin-card-price"><Editable id={`product.${product.slug}.price`} defaultText={product.price || 'Preț la cerere'} /></div>
           ) : (
-            <button className="magazin-card-btn-order">Solicită ofertă</button>
+            <button className="magazin-card-btn-order"><Editable id="shop.card.order" defaultText="Solicită ofertă" /></button>
           )}
         </div>
       </div>

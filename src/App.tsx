@@ -4,6 +4,7 @@ import Header from './components/Header'
 import Footer from './components/Footer'
 import SEO from './components/SEO'
 import { NomenclatorUI as NomenclatorPreview, BasicIndicatorsUI as BasicIndicatorsPreview, ProfitLossUI as ProfitLossPreview } from './components/PosModal'
+import { Editable, EditableImage } from './components/ContentContext'
 import { XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Area, AreaChart } from 'recharts'
 
 const cookieTranslations: Record<string, {
@@ -507,22 +508,22 @@ function App() {
         <div className="hero-container">
           <div className="hero-left">
             <h1 className="hero-title">
-              <span className="hero-title-dark">Controlează.</span><br />
-              <span className="hero-title-dark">Optimizează.</span><br />
-              <span className="hero-title-accent">Crește profitul.</span>
+              <span className="hero-title-dark"><Editable id="home.hero.title.1" defaultText="Controlează." /></span><br />
+              <span className="hero-title-dark"><Editable id="home.hero.title.2" defaultText="Optimizează." /></span><br />
+              <span className="hero-title-accent"><Editable id="home.hero.title.3" defaultText="Crește profitul." /></span>
             </h1>
             <p className="hero-description">
-              Soluția completă pentru afacerea ta în HoReCa. Comenzi, stocuri și rapoarte în timp real, într-o singură platformă.
+              <Editable id="home.hero.description" defaultText="Soluția completă pentru afacerea ta în HoReCa. Comenzi, stocuri și rapoarte în timp real, într-o singură platformă." />
             </p>
             <div className="hero-buttons">
               <a href="https://wa.me/40751088772?text=Bună! Vreau să încep să folosesc RSistems." className="hero-cta-primary" target="_blank" rel="noopener noreferrer">
-                Începe acum
+                <Editable id="home.hero.cta1" defaultText="Începe acum" />
                 <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
                   <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
               </a>
               <a href="/demo" className="hero-cta-secondary">
-                Vezi demo
+                <Editable id="home.hero.cta2" defaultText="Vezi demo" />
                 <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
                   <path d="M10 2C5.58 2 2 5.58 2 10C2 14.42 5.58 18 10 18C14.42 18 18 14.42 18 10C18 5.58 14.42 2 10 2ZM8 14.5V5.5L14 10L8 14.5Z"/>
                 </svg>
@@ -530,11 +531,11 @@ function App() {
             </div>
             <div className="hero-trust">
               <div className="hero-trust-icon">
-                <img src="/img/men.svg" alt="People" />
+                <EditableImage id="home.hero.trustIcon" src="/img/men.svg" alt="People" />
               </div>
               <p className="hero-trust-text">
-                Peste de <strong>500+ business-uri</strong><br />
-                au încredere în RSistems
+                <Editable id="home.hero.trust.1" defaultText="Peste de " /><strong><Editable id="home.hero.trust.2" defaultText="500+ business-uri" /></strong><br />
+                <Editable id="home.hero.trust.3" defaultText="au încredere în RSistems" />
               </p>
             </div>
           </div>
@@ -543,7 +544,7 @@ function App() {
 
       {/* Partners Section */}
       <section className="partners-section" data-animate>
-        <h2 className="partners-title">Parteneri care folosesc RSistem</h2>
+        <h2 className="partners-title"><Editable id="home.partners.title" defaultText="Parteneri care folosesc RSistem" /></h2>
         <div className="carousel-container">
           <div 
             className="carousel-track"
@@ -557,7 +558,7 @@ function App() {
               const isLarge = realIndex >= 9 && realIndex <= 12
               return (
                 <div key={index} className={`carousel-item${isLarge ? ' carousel-item-large' : ''}`}>
-                  <img src={logo} alt={`Partner ${realIndex + 1}`} />
+                  <EditableImage id={`home.partners.logo.${realIndex}`} src={logo} alt={`Partner ${realIndex + 1}`} />
                 </div>
               )
             })}
@@ -573,9 +574,9 @@ function App() {
               <img src="/img/comenzi.svg" alt="Comenzi" />
             </div>
             <div className="feature-content">
-              <h3 className="feature-title">Comenzi mai rapide</h3>
+              <h3 className="feature-title"><Editable id="home.features.1.title" defaultText="Comenzi mai rapide" /></h3>
               <p className="feature-description">
-                Procesează comenzile fără erori și întârziere.
+                <Editable id="home.features.1.desc" defaultText="Procesează comenzile fără erori și întârziere." />
               </p>
             </div>
           </div>
@@ -585,9 +586,9 @@ function App() {
               <img src="/img/rapoarte.svg" alt="Rapoarte" />
             </div>
             <div className="feature-content">
-              <h3 className="feature-title">Rapoarte în timp real</h3>
+              <h3 className="feature-title"><Editable id="home.features.2.title" defaultText="Rapoarte în timp real" /></h3>
               <p className="feature-description">
-                Urmărește vânzările și performanța live.
+                <Editable id="home.features.2.desc" defaultText="Urmărește vânzările și performanța live." />
               </p>
             </div>
           </div>
@@ -597,9 +598,9 @@ function App() {
               <img src="/img/stocuri.svg" alt="Stocuri" />
             </div>
             <div className="feature-content">
-              <h3 className="feature-title">Stocuri optimizate</h3>
+              <h3 className="feature-title"><Editable id="home.features.3.title" defaultText="Stocuri optimizate" /></h3>
               <p className="feature-description">
-                Evită pierderile și ții stocurile sub control.
+                <Editable id="home.features.3.desc" defaultText="Evită pierderile și ții stocurile sub control." />
               </p>
             </div>
           </div>
@@ -609,9 +610,9 @@ function App() {
               <img src="/img/clienti.svg" alt="Clienți" />
             </div>
             <div className="feature-content">
-              <h3 className="feature-title">Clienți mai mulțumiți</h3>
+              <h3 className="feature-title"><Editable id="home.features.4.title" defaultText="Clienți mai mulțumiți" /></h3>
               <p className="feature-description">
-                Experiențe mai bune, clienți care revin
+                <Editable id="home.features.4.desc" defaultText="Experiențe mai bune, clienți care revin" />
               </p>
             </div>
           </div>
@@ -625,13 +626,13 @@ function App() {
           {/* Challenges Column */}
           <div className="cdash-col cdash-dark">
             <div className="cdash-content">
-              <h2 className="cdash-heading cdash-heading-white">Provocările tale zilnice</h2>
+              <h2 className="cdash-heading cdash-heading-white"><Editable id="home.cdash.left.title" defaultText="Provocările tale zilnice" /></h2>
               <ul className="cdash-list">
-                <li className="cdash-item"><span className="cdash-icon-x">✕</span><span>Pierderi din stocuri și inventar incorect</span></li>
-                <li className="cdash-item"><span className="cdash-icon-x">✕</span><span>Lipsă de control asupra operațiunilor</span></li>
-                <li className="cdash-item"><span className="cdash-icon-x">✕</span><span>Decizii luate fără date reale</span></li>
-                <li className="cdash-item"><span className="cdash-icon-x">✕</span><span>Timp pierdut cu rapoarte manuale</span></li>
-                <li className="cdash-item"><span className="cdash-icon-x">✕</span><span>Erori de comunicare între echipe</span></li>
+                <li className="cdash-item"><span className="cdash-icon-x">✕</span><span><Editable id="home.cdash.left.1" defaultText="Pierderi din stocuri și inventar incorect" /></span></li>
+                <li className="cdash-item"><span className="cdash-icon-x">✕</span><span><Editable id="home.cdash.left.2" defaultText="Lipsă de control asupra operațiunilor" /></span></li>
+                <li className="cdash-item"><span className="cdash-icon-x">✕</span><span><Editable id="home.cdash.left.3" defaultText="Decizii luate fără date reale" /></span></li>
+                <li className="cdash-item"><span className="cdash-icon-x">✕</span><span><Editable id="home.cdash.left.4" defaultText="Timp pierdut cu rapoarte manuale" /></span></li>
+                <li className="cdash-item"><span className="cdash-icon-x">✕</span><span><Editable id="home.cdash.left.5" defaultText="Erori de comunicare între echipe" /></span></li>
               </ul>
             </div>
           </div>
@@ -639,13 +640,13 @@ function App() {
           {/* Solutions Column */}
           <div className="cdash-col cdash-light">
             <div className="cdash-content">
-              <h2 className="cdash-heading cdash-heading-dark">Soluția RSistems</h2>
+              <h2 className="cdash-heading cdash-heading-dark"><Editable id="home.cdash.right.title" defaultText="Soluția RSistems" /></h2>
               <ul className="cdash-list">
-                <li className="cdash-item cdash-item-light"><span className="cdash-icon-check">✓</span><span>Transformă datele în profit, automat.</span></li>
-                <li className="cdash-item cdash-item-light"><span className="cdash-icon-check">✓</span><span>Control total asupra afacerii tale</span></li>
-                <li className="cdash-item cdash-item-light"><span className="cdash-icon-check">✓</span><span>Rapoarte și analize în timp real</span></li>
-                <li className="cdash-item cdash-item-light"><span className="cdash-icon-check">✓</span><span>Reducerea pierderilor și costurilor</span></li>
-                <li className="cdash-item cdash-item-light"><span className="cdash-icon-check">✓</span><span>Decizii bazate pe date reale</span></li>
+                <li className="cdash-item cdash-item-light"><span className="cdash-icon-check">✓</span><span><Editable id="home.cdash.right.1" defaultText="Transformă datele în profit, automat." /></span></li>
+                <li className="cdash-item cdash-item-light"><span className="cdash-icon-check">✓</span><span><Editable id="home.cdash.right.2" defaultText="Control total asupra afacerii tale" /></span></li>
+                <li className="cdash-item cdash-item-light"><span className="cdash-icon-check">✓</span><span><Editable id="home.cdash.right.3" defaultText="Rapoarte și analize în timp real" /></span></li>
+                <li className="cdash-item cdash-item-light"><span className="cdash-icon-check">✓</span><span><Editable id="home.cdash.right.4" defaultText="Reducerea pierderilor și costurilor" /></span></li>
+                <li className="cdash-item cdash-item-light"><span className="cdash-icon-check">✓</span><span><Editable id="home.cdash.right.5" defaultText="Decizii bazate pe date reale" /></span></li>
               </ul>
             </div>
           </div>
@@ -674,19 +675,19 @@ function App() {
             </div>
             <div className="cdash-stats">
               <div className="cdash-stat">
-                <div className="cdash-stat-label">Comenzi</div>
-                <div className="cdash-stat-value">356</div>
-                <div className="cdash-stat-change">↑ 12.5%</div>
+                <div className="cdash-stat-label"><Editable id="home.cdash.stat.1.label" defaultText="Comenzi" /></div>
+                <div className="cdash-stat-value"><Editable id="home.cdash.stat.1.value" defaultText="356" /></div>
+                <div className="cdash-stat-change"><Editable id="home.cdash.stat.1.change" defaultText="↑ 12.5%" /></div>
               </div>
               <div className="cdash-stat">
-                <div className="cdash-stat-label">Clienți</div>
-                <div className="cdash-stat-value">248</div>
-                <div className="cdash-stat-change">↑ 8.1%</div>
+                <div className="cdash-stat-label"><Editable id="home.cdash.stat.2.label" defaultText="Clienți" /></div>
+                <div className="cdash-stat-value"><Editable id="home.cdash.stat.2.value" defaultText="248" /></div>
+                <div className="cdash-stat-change"><Editable id="home.cdash.stat.2.change" defaultText="↑ 8.1%" /></div>
               </div>
               <div className="cdash-stat">
-                <div className="cdash-stat-label">Bon mediu</div>
-                <div className="cdash-stat-value">81 RON</div>
-                <div className="cdash-stat-change">↑ 16.3%</div>
+                <div className="cdash-stat-label"><Editable id="home.cdash.stat.3.label" defaultText="Bon mediu" /></div>
+                <div className="cdash-stat-value"><Editable id="home.cdash.stat.3.value" defaultText="81 RON" /></div>
+                <div className="cdash-stat-change"><Editable id="home.cdash.stat.3.change" defaultText="↑ 16.3%" /></div>
               </div>
             </div>
           </div>
@@ -696,16 +697,16 @@ function App() {
 
        {/* All-in-One System Section */}
       <section className="allinone-section" data-animate>
-        <h2 className="allinone-title">Tot ce ai nevoie, într-un singur sistem</h2>
+        <h2 className="allinone-title"><Editable id="home.allinone.title" defaultText="Tot ce ai nevoie, într-un singur sistem" /></h2>
         <div className="allinone-container">
           <div className="feature-card" style={{cursor:'pointer'}} onClick={() => setPosModal('pos')}>
             <div className="feature-icon">
               <img src="/img/pos.svg" alt="POS" />
             </div>
             <div className="feature-content">
-              <h3 className="feature-title">POS inteligent</h3>
+              <h3 className="feature-title"><Editable id="home.allinone.1.title" defaultText="POS inteligent" /></h3>
               <p className="feature-description">
-                Interfață intuitivă, rapidă și ușor de folosit de către oricine.
+                <Editable id="home.allinone.1.desc" defaultText="Interfață intuitivă, rapidă și ușor de folosit de către oricine." />
               </p>
             </div>
           </div>
@@ -715,9 +716,9 @@ function App() {
               <img src="/img/stocuri.svg" alt="Rapoarte" />
             </div>
             <div className="feature-content">
-              <h3 className="feature-title">Rapoarte avansate</h3>
+              <h3 className="feature-title"><Editable id="home.allinone.2.title" defaultText="Rapoarte avansate" /></h3>
               <p className="feature-description">
-                Analiză detaliată despre vânzări, produse, clienți și angajați!
+                <Editable id="home.allinone.2.desc" defaultText="Analiză detaliată despre vânzări, produse, clienți și angajați!" />
               </p>
             </div>
           </div>
@@ -727,9 +728,9 @@ function App() {
               <img src="/img/clienti.svg" alt="Management" />
             </div>
             <div className="feature-content">
-              <h3 className="feature-title">Management complet</h3>
+              <h3 className="feature-title"><Editable id="home.allinone.3.title" defaultText="Management complet" /></h3>
               <p className="feature-description">
-                Controlezi stocurile, rețetele, angajații, clienți și furnizorii dintr-un singur loc
+                <Editable id="home.allinone.3.desc" defaultText="Controlezi stocurile, rețetele, angajații, clienți și furnizorii dintr-un singur loc" />
               </p>
             </div>
           </div>
@@ -738,8 +739,8 @@ function App() {
 
       {/* Interactive Demo Section */}
       <section className="demo-section" data-animate>
-        <h2 className="demo-section-title">Vezi sistemul în acțiune</h2>
-        <p className="demo-section-sub">Descoperă cât de ușor este să îți gestionezi afacerea.</p>
+        <h2 className="demo-section-title"><Editable id="home.demo.title" defaultText="Vezi sistemul în acțiune" /></h2>
+        <p className="demo-section-sub"><Editable id="home.demo.sub" defaultText="Descoperă cât de ușor este să îți gestionezi afacerea." /></p>
         <div className="demo-tabs">
           {([
             { id: 'pos',        label: 'POS inteligent',    icon: '/img/pos.svg' },
@@ -769,16 +770,16 @@ function App() {
       {/* Why Choose RSistems Section */}
       <section className="why-choose-section" data-animate>
         <div className="why-choose-container">
-          <h2 className="why-choose-title">De ce să alegi RSistems?</h2>
+          <h2 className="why-choose-title"><Editable id="home.why.title" defaultText="De ce să alegi RSistems?" /></h2>
           <div className="why-choose-grid" data-stagger>
             <div className="why-choose-card">
               <div className="why-choose-icon">
                 <img src="/img/implementare.svg" alt="Implementare" />
               </div>
               <div className="why-choose-content">
-                <h3 className="why-choose-card-title">Implementare rapidă</h3>
+                <h3 className="why-choose-card-title"><Editable id="home.why.1.title" defaultText="Implementare rapidă" /></h3>
                 <p className="why-choose-description">
-                  Sistemul este operațional fără întreruperea activității tale.
+                  <Editable id="home.why.1.desc" defaultText="Sistemul este operațional fără întreruperea activității tale." />
                 </p>
               </div>
             </div>
@@ -788,9 +789,9 @@ function App() {
                 <img src="/img/suport.svg" alt="Suport" />
               </div>
               <div className="why-choose-content">
-                <h3 className="why-choose-card-title">Suport dedicat în România</h3>
+                <h3 className="why-choose-card-title"><Editable id="home.why.2.title" defaultText="Suport dedicat în România" /></h3>
                 <p className="why-choose-description">
-                  Echipă locală, disponibilă când ai nevoie.
+                  <Editable id="home.why.2.desc" defaultText="Echipă locală, disponibilă când ai nevoie." />
                 </p>
               </div>
             </div>
@@ -800,9 +801,9 @@ function App() {
                 <img src="/img/optimizare.svg" alt="Optimizare" />
               </div>
               <div className="why-choose-content">
-                <h3 className="why-choose-card-title">Optimizat pentru HoReCa</h3>
+                <h3 className="why-choose-card-title"><Editable id="home.why.3.title" defaultText="Optimizat pentru HoReCa" /></h3>
                 <p className="why-choose-description">
-                  Funcționalități create special pentru afacerea ta.
+                  <Editable id="home.why.3.desc" defaultText="Funcționalități create special pentru afacerea ta." />
                 </p>
               </div>
             </div>
@@ -812,9 +813,9 @@ function App() {
                 <img src="/img/integrare.svg" alt="Integrare" />
               </div>
               <div className="why-choose-content">
-                <h3 className="why-choose-card-title">Integrare cu echipamente</h3>
+                <h3 className="why-choose-card-title"><Editable id="home.why.4.title" defaultText="Integrare cu echipamente" /></h3>
                 <p className="why-choose-description">
-                  Funcționează cu case de marcat, imprimante, cântare și altele.
+                  <Editable id="home.why.4.desc" defaultText="Funcționează cu case de marcat, imprimante, cântare și altele." />
                 </p>
               </div>
             </div>
@@ -830,8 +831,8 @@ function App() {
               <img src="/img/case.svg" alt="Business-uri" />
             </div>
             <div className="stat-content">
-              <h3 className="stat-number">500+</h3>
-              <p className="stat-label">Business-uri partenere</p>
+              <h3 className="stat-number"><Editable id="home.stats.1.num" defaultText="500+" /></h3>
+              <p className="stat-label"><Editable id="home.stats.1.label" defaultText="Business-uri partenere" /></p>
             </div>
           </div>
 
@@ -840,8 +841,8 @@ function App() {
               <img src="/img/set.svg" alt="Support" />
             </div>
             <div className="stat-content">
-              <h3 className="stat-number">24/7 h</h3>
-              <p className="stat-label">Consultație rapidă</p>
+              <h3 className="stat-number"><Editable id="home.stats.2.num" defaultText="24/7 h" /></h3>
+              <p className="stat-label"><Editable id="home.stats.2.label" defaultText="Consultație rapidă" /></p>
             </div>
           </div>
 
@@ -850,8 +851,8 @@ function App() {
               <img src="/img/medalie.svg" alt="Uptime" />
             </div>
             <div className="stat-content">
-              <h3 className="stat-number">99.9%</h3>
-              <p className="stat-label">Uptime & stabilitate</p>
+              <h3 className="stat-number"><Editable id="home.stats.3.num" defaultText="99.9%" /></h3>
+              <p className="stat-label"><Editable id="home.stats.3.label" defaultText="Uptime & stabilitate" /></p>
             </div>
           </div>
         </div>
@@ -861,13 +862,13 @@ function App() {
       <section className="cta-section" data-animate>
         <div className="cta-container">
           <div className="cta-content">
-            <h2 className="cta-title">Vrei să vezi cât profit pierzi acum?</h2>
+            <h2 className="cta-title"><Editable id="home.cta.title" defaultText="Vrei să vezi cât profit pierzi acum?" /></h2>
             <p className="cta-description">
-              Programează o demonstrație gratuită și descoperă cum te putem ajuta.
+              <Editable id="home.cta.desc" defaultText="Programează o demonstrație gratuită și descoperă cum te putem ajuta." />
             </p>
           </div>
           <a href="https://wa.me/40751088772?text=Bună! Vreau să programez un demo gratuit." className="cta-button-large" target="_blank" rel="noopener noreferrer">
-            Programează demo gratuit
+            <Editable id="home.cta.button" defaultText="Programează demo gratuit" />
             <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
               <path d="M8 5v14l11-7z"/>
             </svg>
@@ -877,7 +878,7 @@ function App() {
 
       {/* FAQ Section */}
       <section className="faq-section" data-animate>
-        <h2 className="faq-title">Întrebări frecvente</h2>
+        <h2 className="faq-title"><Editable id="home.faq.title" defaultText="Întrebări frecvente" /></h2>
         <div className="faq-container">
           <div className="faq-grid">
             <div className="faq-item">
@@ -885,13 +886,13 @@ function App() {
                 className="faq-question"
                 onClick={() => setOpenFaq(openFaq === 0 ? null : 0)}
               >
-                <span>Ce este un sistem POS pentru restaurant?</span>
+                <span><Editable id="home.faq.1.q" defaultText="Ce este un sistem POS pentru restaurant?" /></span>
                 <span className={`faq-icon ${openFaq === 0 ? 'open' : ''}`}>+</span>
               </button>
               {openFaq === 0 && (
                 <div className="faq-answer">
                   <p>
-                    Un sistem POS pentru restaurant este un software care gestionează comenzile, plățile și operațiunile zilnice. Acesta ajută la reducerea erorilor și oferă control în timp real asupra vânzărilor și încasărilor.
+                    <Editable id="home.faq.1.a" defaultText="Un sistem POS pentru restaurant este un software care gestionează comenzile, plățile și operațiunile zilnice. Acesta ajută la reducerea erorilor și oferă control în timp real asupra vânzărilor și încasărilor." />
                   </p>
                 </div>
               )}
@@ -902,13 +903,13 @@ function App() {
                 className="faq-question"
                 onClick={() => setOpenFaq(openFaq === 1 ? null : 1)}
               >
-                <span>Ce este un software de gestiune restaurant?</span>
+                <span><Editable id="home.faq.2.q" defaultText="Ce este un software de gestiune restaurant?" /></span>
                 <span className={`faq-icon ${openFaq === 1 ? 'open' : ''}`}>+</span>
               </button>
               {openFaq === 1 && (
                 <div className="faq-answer">
                   <p>
-                    Un software de gestiune restaurant controlează stocurile, costurile și fluxul operațional. Acesta reduce pierderile și ajută la optimizarea activității zilnice.
+                    <Editable id="home.faq.2.a" defaultText="Un software de gestiune restaurant controlează stocurile, costurile și fluxul operațional. Acesta reduce pierderile și ajută la optimizarea activității zilnice." />
                   </p>
                 </div>
               )}
@@ -919,13 +920,13 @@ function App() {
                 className="faq-question"
                 onClick={() => setOpenFaq(openFaq === 2 ? null : 2)}
               >
-                <span>Funcționează sistemul fără internet?</span>
+                <span><Editable id="home.faq.3.q" defaultText="Funcționează sistemul fără internet?" /></span>
                 <span className={`faq-icon ${openFaq === 2 ? 'open' : ''}`}>+</span>
               </button>
               {openFaq === 2 && (
                 <div className="faq-answer">
                   <p>
-                    Da, partea de vânzare (POS) funcționează offline. Pentru rapoarte și management este necesară conexiune la internet.
+                    <Editable id="home.faq.3.a" defaultText="Da, partea de vânzare (POS) funcționează offline. Pentru rapoarte și management este necesară conexiune la internet." />
                   </p>
                 </div>
               )}
@@ -936,13 +937,13 @@ function App() {
                 className="faq-question"
                 onClick={() => setOpenFaq(openFaq === 3 ? null : 3)}
               >
-                <span>În cât timp se implementează?</span>
+                <span><Editable id="home.faq.4.q" defaultText="În cât timp se implementează?" /></span>
                 <span className={`faq-icon ${openFaq === 3 ? 'open' : ''}`}>+</span>
               </button>
               {openFaq === 3 && (
                 <div className="faq-answer">
                   <p>
-                    Implementarea durează, în general, între 2 și 4 zile, în funcție de complexitatea businessului.
+                    <Editable id="home.faq.4.a" defaultText="Implementarea durează, în general, între 2 și 4 zile, în funcție de complexitatea businessului." />
                   </p>
                 </div>
               )}

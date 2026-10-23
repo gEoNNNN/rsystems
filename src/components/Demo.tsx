@@ -3,6 +3,7 @@ import type { FormEvent } from 'react'
 import Header from './Header'
 import Footer from './Footer'
 import SEO from './SEO'
+import { Editable } from './ContentContext'
 import './Demo.css'
 
 const videos = [
@@ -94,24 +95,24 @@ function Demo() {
         {/* ── Hero ── */}
         <section className="demo-hero">
           <div className="demo-hero-inner">
-            <span className="demo-hero-badge">Demo Live</span>
+            <span className="demo-hero-badge"><Editable id="demo.hero.badge" defaultText="Demo Live" /></span>
             <h1 className="demo-hero-h1">
-              Descoperă RSistems<br className="demo-br" />în acțiune
+              <Editable id="demo.hero.title.1" defaultText="Descoperă RSistems" /><br className="demo-br" /><Editable id="demo.hero.title.2" defaultText="în acțiune" />
             </h1>
             <p className="demo-hero-sub">
-              Urmărește cum sistemul nostru transformă operațiunile HoReCa —<br className="demo-br" />
-              comenzi, plăți, rapoarte, totul într-un singur loc.
+              <Editable id="demo.hero.sub.1" defaultText="Urmărește cum sistemul nostru transformă operațiunile HoReCa —" /><br className="demo-br" />
+              <Editable id="demo.hero.sub.2" defaultText="comenzi, plăți, rapoarte, totul într-un singur loc." />
             </p>
             <div className="demo-hero-actions">
-              <a href="#videos" className="demo-btn-primary">Vizionează demo-urile</a>
-              <a href="#contact" className="demo-btn-outline">Programează demo personalizat</a>
+              <a href="#videos" className="demo-btn-primary"><Editable id="demo.hero.btn.1" defaultText="Vizionează demo-urile" /></a>
+              <a href="#contact" className="demo-btn-outline"><Editable id="demo.hero.btn.2" defaultText="Programează demo personalizat" /></a>
             </div>
             <div className="demo-hero-stats">
-              <div className="demo-stat"><strong>200+</strong> clienți activi</div>
+              <div className="demo-stat"><strong><Editable id="demo.stat.1.val" defaultText="200+" /></strong> <Editable id="demo.stat.1.label" defaultText="clienți activi" /></div>
               <span className="demo-stat-div" />
-              <div className="demo-stat"><strong>15+</strong> ani experiență</div>
+              <div className="demo-stat"><strong><Editable id="demo.stat.2.val" defaultText="15+" /></strong> <Editable id="demo.stat.2.label" defaultText="ani experiență" /></div>
               <span className="demo-stat-div" />
-              <div className="demo-stat"><strong>24/7</strong> suport tehnic</div>
+              <div className="demo-stat"><strong><Editable id="demo.stat.3.val" defaultText="24/7" /></strong> <Editable id="demo.stat.3.label" defaultText="suport tehnic" /></div>
             </div>
           </div>
           <div className="demo-hero-wave">
@@ -124,12 +125,12 @@ function Demo() {
         {/* ── Feature strip ── */}
         <section className="demo-features">
           <div className="demo-features-inner">
-            {features.map(f => (
+            {features.map((f, i) => (
               <div className="demo-feature" key={f.title}>
                 <div className="demo-feature-icon">{f.svg}</div>
                 <div>
-                  <div className="demo-feature-title">{f.title}</div>
-                  <div className="demo-feature-desc">{f.desc}</div>
+                  <div className="demo-feature-title"><Editable id={`demo.feature.${i}.title`} defaultText={f.title} /></div>
+                  <div className="demo-feature-desc"><Editable id={`demo.feature.${i}.desc`} defaultText={f.desc} /></div>
                 </div>
               </div>
             ))}
@@ -139,18 +140,18 @@ function Demo() {
         {/* ── Videos ── */}
         <section className="demo-videos" id="videos">
           <div className="demo-videos-inner">
-            <span className="demo-section-label">Demo-uri video</span>
-            <h2 className="demo-section-h2">Totul explicat vizual</h2>
+            <span className="demo-section-label"><Editable id="demo.videos.label" defaultText="Demo-uri video" /></span>
+            <h2 className="demo-section-h2"><Editable id="demo.videos.title" defaultText="Totul explicat vizual" /></h2>
             <p className="demo-section-sub">
-              Urmărește cum funcționează fiecare modul al platformei RSistems
+              <Editable id="demo.videos.sub" defaultText="Urmărește cum funcționează fiecare modul al platformei RSistems" />
             </p>
 
             {/* Featured */}
             <div className="demo-video-featured">
               <div className="demo-vid-meta">
-                <span className="demo-video-tag">{videos[0].tag}</span>
-                <h3 className="demo-video-title">{videos[0].title}</h3>
-                <p className="demo-video-desc">{videos[0].desc}</p>
+                <span className="demo-video-tag"><Editable id="demo.video.0.tag" defaultText={videos[0].tag} /></span>
+                <h3 className="demo-video-title"><Editable id="demo.video.0.title" defaultText={videos[0].title} /></h3>
+                <p className="demo-video-desc"><Editable id="demo.video.0.desc" defaultText={videos[0].desc} /></p>
               </div>
               <div className="demo-video-frame featured">
                 <iframe
@@ -164,11 +165,11 @@ function Demo() {
 
             {/* Secondary grid */}
             <div className="demo-videos-grid">
-              {videos.slice(1).map(v => (
+              {videos.slice(1).map((v, i) => (
                 <div className="demo-video-card" key={v.id}>
-                  <span className="demo-video-tag">{v.tag}</span>
-                  <h3 className="demo-video-title">{v.title}</h3>
-                  <p className="demo-video-desc">{v.desc}</p>
+                  <span className="demo-video-tag"><Editable id={`demo.video.${i + 1}.tag`} defaultText={v.tag} /></span>
+                  <h3 className="demo-video-title"><Editable id={`demo.video.${i + 1}.title`} defaultText={v.title} /></h3>
+                  <p className="demo-video-desc"><Editable id={`demo.video.${i + 1}.desc`} defaultText={v.desc} /></p>
                   <div className="demo-video-frame">
                     <iframe
                       src={`https://www.youtube.com/embed/${v.id}`}
@@ -187,10 +188,10 @@ function Demo() {
         <section className="demo-contact" id="contact">
           <div className="demo-contact-inner">
             <div className="demo-contact-left">
-              <span className="demo-section-label light">Demo personalizat</span>
-              <h2 className="demo-contact-h2">Programează o demonstrație gratuită</h2>
+              <span className="demo-section-label light"><Editable id="demo.contact.label" defaultText="Demo personalizat" /></span>
+              <h2 className="demo-contact-h2"><Editable id="demo.contact.title" defaultText="Programează o demonstrație gratuită" /></h2>
               <p className="demo-contact-sub">
-                Îți prezentăm sistemul adaptat tipului tău de afacere, cu toate funcționalitățile relevante pentru nevoile tale.
+                <Editable id="demo.contact.sub" defaultText="Îți prezentăm sistemul adaptat tipului tău de afacere, cu toate funcționalitățile relevante pentru nevoile tale." />
               </p>
               <ul className="demo-contact-list">
                 {[
@@ -198,12 +199,12 @@ function Demo() {
                   'Demo adaptat afacerii tale',
                   'Răspunsuri la toate întrebările tale',
                   'Fără obligații, 100% gratuit',
-                ].map(item => (
+                ].map((item, i) => (
                   <li key={item}>
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1FB6B2" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                       <polyline points="20 6 9 17 4 12"/>
                     </svg>
-                    {item}
+                    <Editable id={`demo.contact.item.${i}`} defaultText={item} />
                   </li>
                 ))}
               </ul>
@@ -212,7 +213,7 @@ function Demo() {
                   <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
                   <path d="M11.5 2C6.262 2 2 6.262 2 11.5c0 1.868.52 3.614 1.42 5.105L2 22l5.54-1.389A9.435 9.435 0 0 0 11.5 21.999C16.739 22 21 17.738 21 12.5 21 7.262 16.739 3 11.5 3zM11.5 20c-1.658 0-3.2-.468-4.51-1.276l-.323-.195-3.287.824.852-3.197-.212-.334A8.46 8.46 0 0 1 3 11.5C3 6.813 6.813 3 11.5 3S20 6.813 20 11.5 16.187 20 11.5 20z"/>
                 </svg>
-                Răspuns în maxim 2 ore în zilele lucrătoare
+                <Editable id="demo.contact.wa" defaultText="Răspuns în maxim 2 ore în zilele lucrătoare" />
               </div>
             </div>
 
@@ -224,22 +225,22 @@ function Demo() {
                       <polyline points="20 6 9 17 4 12"/>
                     </svg>
                   </div>
-                  <h3>Mulțumim! Te contactăm în curând.</h3>
-                  <p>Un specialist RSistems îți va răspunde în maxim 2 ore.</p>
+                  <h3><Editable id="demo.form.success.title" defaultText="Mulțumim! Te contactăm în curând." /></h3>
+                  <p><Editable id="demo.form.success.desc" defaultText="Un specialist RSistems îți va răspunde în maxim 2 ore." /></p>
                 </div>
               ) : (
                 <form className="demo-form" onSubmit={handleSubmit}>
-                  <h3 className="demo-form-heading">Completează formularul</h3>
+                  <h3 className="demo-form-heading"><Editable id="demo.form.heading" defaultText="Completează formularul" /></h3>
                   <div className="demo-form-row">
                     <div className="demo-form-group">
-                      <label htmlFor="df-name">Numele tău</label>
+                      <label htmlFor="df-name"><Editable id="demo.form.name" defaultText="Numele tău" /></label>
                       <input
                         id="df-name" type="text" placeholder="Ion Popescu" required
                         value={form.name} onChange={e => setForm(p => ({ ...p, name: e.target.value }))}
                       />
                     </div>
                     <div className="demo-form-group">
-                      <label htmlFor="df-phone">Număr de telefon</label>
+                      <label htmlFor="df-phone"><Editable id="demo.form.phone" defaultText="Număr de telefon" /></label>
                       <input
                         id="df-phone" type="tel" placeholder="+40 7xx xxx xxx" required
                         value={form.phone} onChange={e => setForm(p => ({ ...p, phone: e.target.value }))}
@@ -247,14 +248,14 @@ function Demo() {
                     </div>
                   </div>
                   <div className="demo-form-group">
-                    <label htmlFor="df-business">Numele afacerii</label>
+                    <label htmlFor="df-business"><Editable id="demo.form.business" defaultText="Numele afacerii" /></label>
                     <input
                       id="df-business" type="text" placeholder="Restaurant La Maria..." required
                       value={form.business} onChange={e => setForm(p => ({ ...p, business: e.target.value }))}
                     />
                   </div>
                   <div className="demo-form-group">
-                    <label htmlFor="df-type">Tipul afacerii</label>
+                    <label htmlFor="df-type"><Editable id="demo.form.type" defaultText="Tipul afacerii" /></label>
                     <select
                       id="df-type" required
                       value={form.type} onChange={e => setForm(p => ({ ...p, type: e.target.value }))}
@@ -274,10 +275,10 @@ function Demo() {
                       <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
                       <path d="M11.5 2C6.262 2 2 6.262 2 11.5c0 1.868.52 3.614 1.42 5.105L2 22l5.54-1.389A9.435 9.435 0 0 0 11.5 21.999C16.739 22 21 17.738 21 12.5 21 7.262 16.739 3 11.5 3zM11.5 20c-1.658 0-3.2-.468-4.51-1.276l-.323-.195-3.287.824.852-3.197-.212-.334A8.46 8.46 0 0 1 3 11.5C3 6.813 6.813 3 11.5 3S20 6.813 20 11.5 16.187 20 11.5 20z"/>
                     </svg>
-                    Trimite pe WhatsApp
+                    <Editable id="demo.form.submit" defaultText="Trimite pe WhatsApp" />
                   </button>
                   <p className="demo-form-note">
-                    Prin trimitere ești redirecționat către WhatsApp cu datele completate.
+                    <Editable id="demo.form.note" defaultText="Prin trimitere ești redirecționat către WhatsApp cu datele completate." />
                   </p>
                 </form>
               )}

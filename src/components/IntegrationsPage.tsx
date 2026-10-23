@@ -3,6 +3,7 @@ import './IntegrationsPage.css'
 import Header from './Header'
 import Footer from './Footer'
 import SEO from './SEO'
+import { Editable, EditableImage } from './ContentContext'
 
 const partnerLogos = [
   '/img/logodesktop-1.svg',  '/img/logodesktop-2.svg',  '/img/logodesktop-3.svg',
@@ -111,12 +112,9 @@ function IntegrationsPage() {
       <section className="int-hero" data-animate>
         <img src="/img/tip-bg.svg" alt="" className="int-hero-bg" />
         <div className="int-hero-content">
-          <h1 className="int-hero-heading">Integrations</h1>
+          <h1 className="int-hero-heading"><Editable id="int.hero.title" defaultText="Integrations" /></h1>
           <p className="int-hero-description">
-            Capacitățile de integrare ale sistemului POS RSistems sunt unul dintre lucrurile care ne diferențiază.
-            Ne conectăm fără probleme cu o gamă largă de sisteme terțe, inclusiv platforme de livrare,
-            software de contabilitate, CRM, sisteme de loialitate, HR și multe altele. API-ul nostru deschis
-            îți menține afacerea flexibilă, pregătită pentru viitor și complet conectată.
+            <Editable id="int.hero.desc" defaultText="Capacitățile de integrare ale sistemului POS RSistems sunt unul dintre lucrurile care ne diferențiază. Ne conectăm fără probleme cu o gamă largă de sisteme terțe, inclusiv platforme de livrare, software de contabilitate, CRM, sisteme de loialitate, HR și multe altele. API-ul nostru deschis îți menține afacerea flexibilă, pregătită pentru viitor și complet conectată." />
           </p>
         </div>
       </section>
@@ -125,7 +123,7 @@ function IntegrationsPage() {
       <div className="int-filters" data-animate>
         {/* Integration type */}
         <div className="int-filter-group">
-          <span className="int-filter-label">Integration type</span>
+          <span className="int-filter-label"><Editable id="int.filter.type" defaultText="Integration type" /></span>
           <div className="int-filter-tags">
             {selectedTypes.map(t => (
               <span key={t} className="int-tag">
@@ -157,7 +155,7 @@ function IntegrationsPage() {
 
         {/* Country */}
         <div className="int-filter-group">
-          <span className="int-filter-label">Country</span>
+          <span className="int-filter-label"><Editable id="int.filter.country" defaultText="Country" /></span>
           <div className="int-filter-tags">
             {selectedCountries.map(c => (
               <span key={c} className="int-tag">
@@ -192,14 +190,14 @@ function IntegrationsPage() {
           {filtered.map((item, i) => (
             <div key={i} className="int-card">
               <div className="int-card-logo">
-                <img src={item.logo} alt={item.name} />
+                <EditableImage id={`int.card.${i}.img`} src={item.logo} alt={item.name} />
               </div>
-              <div className="int-card-name">{item.name}</div>
-              <p className="int-card-desc">{item.desc}</p>
+              <div className="int-card-name"><Editable id={`int.card.${i}.name`} defaultText={item.name} /></div>
+              <p className="int-card-desc"><Editable id={`int.card.${i}.desc`} defaultText={item.desc} /></p>
             </div>
           ))}
           {filtered.length === 0 && (
-            <p className="int-no-results">No integrations found for the selected filters.</p>
+            <p className="int-no-results"><Editable id="int.noresults" defaultText="No integrations found for the selected filters." /></p>
           )}
         </div>
       </section>
@@ -217,7 +215,7 @@ function IntegrationsPage() {
               const isLarge = realIndex >= 9 && realIndex <= 12
               return (
                 <div key={index} className={`int-logos-item${isLarge ? ' int-logos-item-large' : ''}`}>
-                  <img src={logo} alt={`Partner ${realIndex + 1}`} />
+                  <EditableImage id={`int.logo.${realIndex}`} src={logo} alt={`Partner ${realIndex + 1}`} />
                 </div>
               )
             })}

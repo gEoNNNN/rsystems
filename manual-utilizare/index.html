@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manual de utilizare — Panou de administrare RSistems</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #1a202c;
+    background: #f7fafc;
+    line-height: 1.6;
+  }
+  .cover {
+    background: linear-gradient(135deg, #0f766e, #0d9488);
+    color: #fff;
+    padding: 60px 24px;
+    text-align: center;
+  }
+  .cover h1 { font-size: 2rem; margin-bottom: 8px; }
+  .cover p { opacity: .9; }
+  .container { max-width: 860px; margin: 0 auto; padding: 32px 24px 64px; }
+  h2 {
+    font-size: 1.4rem;
+    color: #0f766e;
+    margin: 48px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #99f6e4;
+  }
+  h2:first-child { margin-top: 0; }
+  h3 { font-size: 1.05rem; margin: 20px 0 8px; }
+  p, li { font-size: .95rem; color: #2d3748; }
+  ol, ul { padding-left: 24px; margin: 8px 0 16px; }
+  li { margin-bottom: 6px; }
+  code {
+    background: #edf2f7;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: .85em;
+    color: #c53030;
+  }
+  .shot {
+    margin: 20px 0;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,.06);
+  }
+  .shot img { display: block; width: 100%; }
+  .shot figcaption {
+    padding: 10px 14px;
+    font-size: .82rem;
+    color: #718096;
+    border-top: 1px solid #edf2f7;
+  }
+  .legend {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin: 10px 0;
+  }
+  .num {
+    flex-shrink: 0;
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: #e11d48;
+    color: #fff;
+    font-weight: 700;
+    font-size: .85rem;
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 1px;
+  }
+  .note {
+    background: #fffbeb;
+    border-left: 4px solid #f59e0b;
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin: 16px 0;
+    font-size: .9rem;
+  }
+  .tip {
+    background: #f0fdfa;
+    border-left: 4px solid #0d9488;
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin: 16px 0;
+    font-size: .9rem;
+  }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: .9rem; }
+  th, td { border: 1px solid #e2e8f0; padding: 8px 12px; text-align: left; }
+  th { background: #f0fdfa; }
+  @media print {
+    body { background: #fff; }
+    .shot { break-inside: avoid; }
+    h2 { break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>Manual de utilizare — Panou de administrare</h1>
+  <p>RSistems · Editare texte, imagini și produse din catalog</p>
+</div>
+
+<div class="container">
+
+  <h2>1. Cum funcționează sistemul</h2>
+  <p>Site-ul are un panou de administrare simplu, care funcționează fără server suplimentar. Fluxul de lucru este:</p>
+  <ol>
+    <li>Te autentifici pe pagina <code>/admin</code> cu parola de administrator.</li>
+    <li>Activezi modul <strong>„Editare"</strong> și modifici textele/imaginile direct pe paginile site-ului.</li>
+    <li>Modificările se salvează automat într-un <strong>draft local</strong> (în browserul tău) — vizitatorii NU le văd încă.</li>
+    <li>Când ești mulțumit, apeși <strong>„Exportă content.json"</strong> (pentru texte) sau <strong>„Exportă products.json"</strong> (pentru produse).</li>
+    <li>Încarci fișierul/fișierele exportate pe hosting, înlocuind cele vechi → modificările devin vizibile pentru toți vizitatorii.</li>
+  </ol>
+  <div class="note">
+    <strong>Important:</strong> nimic nu se publică automat. Draft-ul e doar pe calculatorul și browserul tău. Dacă nu exporți și nu încarci fișierul pe hosting, modificările nu ajung la vizitatori.
+  </div>
+
+  <h2>2. Autentificare în admin</h2>
+  <p>Mergi la adresa <code>https://rsistems.ro/admin</code> (sau <code>localhost:5173/admin</code> în timpul dezvoltării).</p>
+
+  <figure class="shot">
+    <img src="img/01-admin-login.png" alt="Pagina de autentificare admin">
+    <figcaption>Pagina /admin — formularul de autentificare</figcaption>
+  </figure>
+
+  <div class="legend"><span class="num">1</span><p>Introdu <strong>parola de administrator</strong>.</p></div>
+  <div class="legend"><span class="num">2</span><p>Apasă <strong>„Autentificare"</strong>.</p></div>
+
+  <h3>Blocare la încercări greșite</h3>
+  <p>Ca protecție împotriva ghicirii parolei, după fiecare parolă greșită formularul se blochează temporar:</p>
+  <table>
+    <tr><th>Încercări greșite consecutive</th><th>Timp de blocare</th></tr>
+    <tr><td>1 – 2</td><td>10 secunde</td></tr>
+    <tr><td>3 – 4</td><td>5 minute</td></tr>
+    <tr><td>5 sau mai multe</td><td>10 ore</td></tr>
+  </table>
+  <p>La o autentificare reușită, contorul se resetează. Blocarea rămâne activă și dacă închizi browserul.</p>
+
+  <h2>3. Bara de administrare</h2>
+  <p>După autentificare, în partea de jos a <strong>fiecărei pagini</strong> apare o bară neagră — vizibilă doar pentru tine, nu pentru vizitatori.</p>
+
+  <figure class="shot">
+    <img src="img/04-admin-bar.png" alt="Bara de administrare">
+    <figcaption>Bara de administrare, jos pe pagină</figcaption>
+  </figure>
+
+  <div class="legend"><span class="num">1</span><p><strong>„Editare: OFF/ON"</strong> — pornește/oprește modul de editare.</p></div>
+  <p>Bara mai arată și:</p>
+  <ul>
+    <li><strong>Contorul de draft</strong> — câte texte și produse ai modificat nepublicat</li>
+    <li><strong>„Exportă content.json"</strong> — descarcă modificările de text</li>
+    <li><strong>„Renunță la draft"</strong> — șterge toate modificările nepublicate de text</li>
+    <li><strong>„Ieșire"</strong> — delogare din admin</li>
+  </ul>
+
+  <h2>4. Editarea textelor</h2>
+  <p>Cu modul <strong>„Editare: ON"</strong> activ, toate textele editabile sunt încadrate cu o linie punctată turcoaz. Dai <strong>click direct pe text</strong> și tastezi — ca într-un document. Modificarea se salvează automat când dai click în altă parte.</p>
+
+  <figure class="shot">
+    <img src="img/05-edit-mode.png" alt="Modul de editare activ">
+    <figcaption>Editare ON — textele editabile au contur punctat turcoaz</figcaption>
+  </figure>
+
+  <div class="legend"><span class="num">1</span><p>Text editabil — click pe el și tastezi direct.</p></div>
+  <div class="legend"><span class="num">2</span><p>Butonul <strong>„Editare: ON"</strong> — apasă-l din nou ca să oprești editarea.</p></div>
+
+  <div class="tip">
+    <strong>Bonus:</strong> cât editarea e ON, linkurile și butoanele din pagină sunt dezactivate — poți da click pe textul dintr-un buton fără să te trimită pe altă pagină.
+  </div>
+
+  <h3>Ce pagini poți edita</h3>
+  <ul>
+    <li>Pagina principală (toate secțiunile, FAQ, statistici)</li>
+    <li>Prețuri, Despre noi, Demo, Integrații, Front of House</li>
+    <li>Toate paginile de industrie (restaurant, cafenea, bar, fast-food, livrare, sală evenimente)</li>
+    <li>Blog + fiecare articol</li>
+    <li>Magazin și paginile de produs (titlu, descriere, preț, status stoc)</li>
+    <li>Paginile legale (Termeni, Confidențialitate, Cookie-uri), meniul și footer-ul</li>
+  </ul>
+
+  <h2>5. Editarea imaginilor</h2>
+  <p>Cu „Editare: ON", peste imaginile editabile apare un buton cu creion <strong>✎</strong> în colț.</p>
+
+  <figure class="shot">
+    <img src="img/06-edit-image.png" alt="Editarea unei imagini">
+    <figcaption>Butonul ✎ pentru schimbarea imaginii</figcaption>
+  </figure>
+
+  <div class="legend"><span class="num">1</span><p>Apasă <strong>✎</strong> → se deschide o fereastră → introdu calea noii imagini (ex. <code>/img/foto-noua.png</code>) sau un link complet <code>https://…</code>.</p></div>
+
+  <div class="note">
+    <strong>Atenție:</strong> din admin schimbi doar <em>referința</em> la imagine (calea). Fișierul imaginii trebuie încărcat separat pe hosting, în folderul <code>img/</code>. Dacă calea nu corespunde unui fișier real, pe site apare imaginea ruptă.
+  </div>
+
+  <h2>6. Gestionarea produselor din catalog</h2>
+  <p>Pe pagina <code>/admin</code>, sub cardul „Administrare conținut", se află cardul <strong>„Produse (catalog)"</strong> — dă scroll în jos.</p>
+
+  <figure class="shot">
+    <img src="img/03-admin-products.png" alt="Secțiunea produse din admin">
+    <figcaption>Cardul „Produse (catalog)" din /admin</figcaption>
+  </figure>
+
+  <div class="legend"><span class="num">1</span><p><strong>Formularul „Adaugă produs nou"</strong> — completezi câmpurile și apeși „Adaugă produs".</p></div>
+  <div class="legend"><span class="num">2</span><p><strong>„Șterge"</strong> pe rândul produsului — îl marchează ca șters (poate fi restaurat).</p></div>
+
+  <h3>Câmpurile produsului</h3>
+  <table>
+    <tr><th>Câmp</th><th>Obligatoriu?</th><th>Observații</th></tr>
+    <tr><td>Titlu produs</td><td>Da</td><td>Adresa paginii se generează automat din titlu</td></tr>
+    <tr><td>Categorie</td><td>Da</td><td>Alegi din lista categoriilor existente</td></tr>
+    <tr><td>Preț</td><td>Nu</td><td>Lasă gol → pe site apare „Preț la cerere"</td></tr>
+    <tr><td>Status stoc</td><td>Nu</td><td>In stoc / Stoc epuizat / fără status</td></tr>
+    <tr><td>Imagine</td><td>Nu</td><td>Link, cale <code>/img/…</code> sau drag & drop de fișier</td></tr>
+    <tr><td>Descriere</td><td>Nu</td><td>Afișată pe pagina produsului</td></tr>
+  </table>
+
+  <h3>Drag & drop pentru imagine</h3>
+  <p>Poți trage un fișier imagine din calculator direct peste câmpul „Imagine" — calea se completează automat cu <code>/img/nume-fisier</code>. Fișierul trebuie apoi încărcat manual pe hosting în folderul <code>img/</code>.</p>
+
+  <figure class="shot">
+    <img src="img/03b-admin-products-export.png" alt="Export produse">
+    <figcaption>Butoanele de export/import pentru produse</figcaption>
+  </figure>
+
+  <div class="legend"><span class="num">3</span><p><strong>„Exportă products.json"</strong> — descarcă catalogul cu modificările tale.</p></div>
+  <div class="legend"><span class="num">4</span><p><strong>„Renunță la draft produse"</strong> — anulează toate adăugările/ștergerile nepublicate.</p></div>
+
+  <h3>Ștergerea și restaurarea</h3>
+  <ul>
+    <li><strong>Șterge</strong> — produsul e marcat ca șters; dispare din previzualizarea ta, dar rămâne în listă cu badge „șters".</li>
+    <li><strong>Restaurează</strong> — anulează ștergerea (merge și pentru produse șterse într-un export anterior).</li>
+    <li>Produsele adăugate apar cu badge „nou" în listă.</li>
+  </ul>
+
+  <h2>7. Editarea produselor existente (preț, titlu, imagine)</h2>
+  <p>Produsele existente se editează direct pe paginile lor, cu „Editare: ON" — la fel ca orice text:</p>
+
+  <figure class="shot">
+    <img src="img/07-magazin-edit.png" alt="Editarea unui produs în magazin">
+    <figcaption>Pagina /magazin cu editarea activă</figcaption>
+  </figure>
+
+  <div class="legend"><span class="num">1</span><p>Click pe <strong>preț</strong> → tastezi noul preț (sau „Preț la cerere").</p></div>
+  <div class="legend"><span class="num">2</span><p>Butonul <strong>✎</strong> → schimbi imaginea produsului.</p></div>
+
+  <h2>8. Publicarea modificărilor</h2>
+  <ol>
+    <li>În bara de admin: <strong>„Exportă content.json"</strong> — se descarcă fișierul cu toate textele modificate.</li>
+    <li>În cardul Produse: <strong>„Exportă products.json"</strong> — se descarcă catalogul (doar dacă ai modificat produse).</li>
+    <li>Deschide panoul hostingului (cPanel / FTP) și încarcă fișierele în <strong>rădăcina site-ului</strong>, înlocuind cele existente.</li>
+    <li>Dacă ai imagini noi: încarcă-le în folderul <code>img/</code>.</li>
+    <li>Gata — toți vizitatorii văd modificările (poate fi nevoie de Ctrl+F5 la primul refresh).</li>
+  </ol>
+
+  <h3>Import (continuare pe alt calculator)</h3>
+  <p>Butoanele „Importă content.json" / „Importă products.json" încarcă un draft salvat anterior — util dacă vrei să continui editarea de pe alt calculator sau alt browser.</p>
+
+  <h2>9. Ce NU se poate face din admin</h2>
+  <ul>
+    <li>Upload efectiv de fișiere (imaginile se urcă separat pe hosting)</li>
+    <li>Modificări vizibile instant pentru vizitatori — mereu trece prin export + upload</li>
+    <li>Adăugare/ștergere de pagini sau schimbarea structurii site-ului</li>
+    <li>Editare din mai multe browsere simultan — draftul e legat de browserul curent</li>
+  </ul>
+
+  <div class="note">
+    <strong>Securitate:</strong> parola de admin e client-side — oprește accesul obișnuit, dar nu e securitate reală la nivel de server. Nu folosi aceeași parolă pentru conturi importante.
+  </div>
+
+</div>
+</body>
+</html>

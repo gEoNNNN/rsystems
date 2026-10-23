@@ -1,5 +1,6 @@
 ﻿import { Link } from 'react-router-dom'
 import './Footer.css'
+import { Editable } from './ContentContext'
 
 const solutiiLinks = [
   { label: 'Restaurante & Cafenele', to: '/cafenea' },
@@ -35,7 +36,7 @@ function Footer() {
             <img src="/img/logofooter.svg" alt="RSistems" />
           </Link>
           <p className="footer-tagline">
-            Software de management complet pentru afacerea ta HoReCa, Retail ...
+            <Editable id="footer.tagline" defaultText="Software de management complet pentru afacerea ta HoReCa, Retail ..." />
           </p>
           <div className="footer-social">
             <a href="https://www.facebook.com/rusivsistems/" className="footer-social-btn" aria-label="Facebook" target="_blank" rel="noopener noreferrer">

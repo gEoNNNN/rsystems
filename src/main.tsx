@@ -7,6 +7,7 @@ import './index.css'
 import App, { CookieConsent } from './App.tsx'
 import ChatBot from './components/ChatBot.tsx'
 import { AuthProvider } from './components/AuthContext.tsx'
+import { ContentProvider, AdminBar } from './components/ContentContext.tsx'
 
 function FbPageView() {
   const location = useLocation()
@@ -33,11 +34,13 @@ const ParteneriPage      = lazy(() => import('./components/ParteneriPage.tsx'))
 const TermsPage          = lazy(() => import('./components/TermsPage.tsx'))
 const PrivacyPage        = lazy(() => import('./components/PrivacyPage.tsx'))
 const CookiePage         = lazy(() => import('./components/CookiePage.tsx'))
+const AdminPage          = lazy(() => import('./components/AdminPage.tsx'))
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <HelmetProvider>
       <AuthProvider>
+      <ContentProvider>
       <BrowserRouter>
         <FbPageView />
         <Suspense fallback={null}>
@@ -63,11 +66,14 @@ createRoot(document.getElementById('root')!).render(
           <Route path="/termeni" element={<TermsPage />} />
           <Route path="/confidentialitate" element={<PrivacyPage />} />
           <Route path="/politica-cookieuri" element={<CookiePage />} />
+          <Route path="/admin" element={<AdminPage />} />
         </Routes>
       </Suspense>
       <CookieConsent />
+      <AdminBar />
       <ChatBot />
     </BrowserRouter>
+      </ContentProvider>
       </AuthProvider>
     </HelmetProvider>
   </StrictMode>

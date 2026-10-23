@@ -2,6 +2,7 @@
 import { Link } from 'react-router-dom'
 import './Header.css'
 import { useAuth } from './AuthContext'
+import { Editable, EditableImage } from './ContentContext'
 
 const produseItems = [
   { label: 'POS/PC specializat',          icon: '/img/iPOS.svg',        href: '/produse/pos-pc' },
@@ -52,7 +53,7 @@ function Header() {
       <div className="header-container">
         {/* Logo */}
         <Link to="/" className="logo">
-          <img src="/img/Logo.svg" alt="Logo" />
+          <EditableImage id="header.logo" src="/img/Logo.svg" alt="Logo" />
         </Link>
 
         {/* Desktop Navigation */}
@@ -60,12 +61,12 @@ function Header() {
           <div
             className="nav-item dropdown"
           >
-            <span>Soluții</span>
+            <span><Editable id="nav.solutions" defaultText="Soluții" /></span>
             <svg className="arrow-down" width="12" height="8" viewBox="0 0 12 8" fill="none">
               <path d="M1 1L6 6L11 1" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
             </svg>
             <div className="dropdown-menu">
-                <Link to="/cafenea">Automatizare HoReCa</Link>
+                <Link to="/cafenea"><Editable id="nav.solutions.horeca" defaultText="Automatizare HoReCa" /></Link>
                 {/* ASCUNS TEMPORAR – Front-of-House
                 <Link to="/front-of-house">Front-of-House</Link>
                 */}
@@ -74,7 +75,7 @@ function Header() {
           <div
             className="nav-item dropdown"
           >
-            <Link to="/magazin" className="nav-produse-label">Produse</Link>
+            <Link to="/magazin" className="nav-produse-label"><Editable id="nav.products" defaultText="Produse" /></Link>
             <svg className="arrow-down" width="12" height="8" viewBox="0 0 12 8" fill="none">
               <path d="M1 1L6 6L11 1" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
             </svg>
@@ -82,32 +83,32 @@ function Header() {
                 {produseItems.map((item, ii) => (
                   <Link key={ii} to={item.href} className="produse-mega-item">
                     <img src={item.icon} alt="" className="produse-mega-icon" />
-                    <span>{item.label}</span>
+                    <span><Editable id={`nav.produse.${ii}`} defaultText={item.label} /></span>
                   </Link>
                 ))}
               </div>
           </div>
-          <Link to="/preturi" className="nav-item">Prețuri</Link>
-          <Link to="/blog" className="nav-item">Blog</Link>
-          <Link to="/devino-partener" className="nav-item">Devino Partener</Link>
-          <Link to="/despre" className="nav-item">Despre noi</Link>
+          <Link to="/preturi" className="nav-item"><Editable id="nav.pricing" defaultText="Prețuri" /></Link>
+          <Link to="/blog" className="nav-item"><Editable id="nav.blog" defaultText="Blog" /></Link>
+          <Link to="/devino-partener" className="nav-item"><Editable id="nav.partner" defaultText="Devino Partener" /></Link>
+          <Link to="/despre" className="nav-item"><Editable id="nav.about" defaultText="Despre noi" /></Link>
         </nav>
 
         {/* Contact & CTA */}
         <div className="header-actions">
           <a href="tel:+40751088772" className="contact-item">
             <img src="/img/phone.svg" alt="Phone" className="icon" />
-            <span>+40751088772</span>
+            <span><Editable id="header.phone" defaultText="+40751088772" /></span>
           </a>
           <a href="mailto:welcome@rsistems.ro" className="contact-item contact-item--icon-only" title="Trimite email">
             <img src="/img/email.svg" alt="Email" className="icon" />
           </a>
           {isPartner ? (
-            <button className="partner-btn partner-btn--out" onClick={logout}>Deconectare</button>
+            <button className="partner-btn partner-btn--out" onClick={logout}><Editable id="header.logout" defaultText="Deconectare" /></button>
           ) : (
-            <button className="partner-btn" onClick={() => setLoginOpen(true)}>Partener</button>
+            <button className="partner-btn" onClick={() => setLoginOpen(true)}><Editable id="header.partner" defaultText="Partener" /></button>
           )}
-          <a href="https://wa.me/40751088772?text=Bună! Vreau să încep să folosesc RSistems." className="cta-button" target="_blank" rel="noopener noreferrer">Începe acum</a>
+          <a href="https://wa.me/40751088772?text=Bună! Vreau să încep să folosesc RSistems." className="cta-button" target="_blank" rel="noopener noreferrer"><Editable id="header.cta" defaultText="Începe acum" /></a>
         </div>
 
         {/* Hamburger Button */}
@@ -126,19 +127,19 @@ function Header() {
       {mobileOpen && (
         <div className="mobile-menu">
           <div className="mobile-nav-item" onClick={() => setMobileSolutii(!mobileSolutii)}>
-            <span>Soluții</span>
+            <span><Editable id="nav.solutions" defaultText="Soluții" /></span>
             <svg className={`arrow-down${mobileSolutii ? ' rotated' : ''}`} width="12" height="8" viewBox="0 0 12 8" fill="none">
               <path d="M1 1L6 6L11 1" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
             </svg>
           </div>
           {mobileSolutii && (
             <div className="mobile-submenu">
-              <Link to="/cafenea" onClick={() => setMobileOpen(false)}>Automatizare HoReCa</Link>
+              <Link to="/cafenea" onClick={() => setMobileOpen(false)}><Editable id="nav.solutions.horeca" defaultText="Automatizare HoReCa" /></Link>
               {/* ASCUNS TEMPORAR: <Link to="/front-of-house" onClick={() => setMobileOpen(false)}>Front-of-House</Link> */}
             </div>
           )}
           <div className="mobile-nav-item mobile-nav-item--split">
-            <Link to="/magazin" className="mobile-nav-item-label" onClick={() => setMobileOpen(false)}>Produse</Link>
+            <Link to="/magazin" className="mobile-nav-item-label" onClick={() => setMobileOpen(false)}><Editable id="nav.products" defaultText="Produse" /></Link>
             <span className="mobile-nav-item-toggle" onClick={() => setMobileProduse(!mobileProduse)}>
               <svg className={`arrow-down${mobileProduse ? ' rotated' : ''}`} width="12" height="8" viewBox="0 0 12 8" fill="none">
                 <path d="M1 1L6 6L11 1" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
@@ -150,20 +151,20 @@ function Header() {
               {produseItems.map((item, i) => (
                 <Link key={i} to={item.href} className="mobile-produse-item" onClick={() => setMobileOpen(false)}>
                   <img src={item.icon} alt="" className="produse-mega-icon" />
-                  <span>{item.label}</span>
+                  <span><Editable id={`nav.produse.${i}`} defaultText={item.label} /></span>
                 </Link>
               ))}
             </div>
           )}
-          <Link to="/preturi" className="mobile-nav-link" onClick={() => setMobileOpen(false)}>Prețuri</Link>
-          <Link to="/blog" className="mobile-nav-link" onClick={() => setMobileOpen(false)}>Blog</Link>
-          <Link to="/devino-partener" className="mobile-nav-link" onClick={() => setMobileOpen(false)}>Devino Partener</Link>
-          <Link to="/despre" className="mobile-nav-link" onClick={() => setMobileOpen(false)}>Despre noi</Link>
+          <Link to="/preturi" className="mobile-nav-link" onClick={() => setMobileOpen(false)}><Editable id="nav.pricing" defaultText="Prețuri" /></Link>
+          <Link to="/blog" className="mobile-nav-link" onClick={() => setMobileOpen(false)}><Editable id="nav.blog" defaultText="Blog" /></Link>
+          <Link to="/devino-partener" className="mobile-nav-link" onClick={() => setMobileOpen(false)}><Editable id="nav.partner" defaultText="Devino Partener" /></Link>
+          <Link to="/despre" className="mobile-nav-link" onClick={() => setMobileOpen(false)}><Editable id="nav.about" defaultText="Despre noi" /></Link>
           <div className="mobile-actions">
             {isPartner ? (
-              <button className="partner-btn partner-btn--out" style={{width:'100%'}} onClick={() => { logout(); setMobileOpen(false) }}>Deconectare partener</button>
+              <button className="partner-btn partner-btn--out" style={{width:'100%'}} onClick={() => { logout(); setMobileOpen(false) }}><Editable id="header.logout.mobile" defaultText="Deconectare partener" /></button>
             ) : (
-              <button className="partner-btn" style={{width:'100%'}} onClick={() => { setMobileOpen(false); setLoginOpen(true) }}>Login Partener</button>
+              <button className="partner-btn" style={{width:'100%'}} onClick={() => { setMobileOpen(false); setLoginOpen(true) }}><Editable id="header.login.mobile" defaultText="Login Partener" /></button>
             )}
             <a href="tel:+40751088772" className="mobile-contact">
               <img src="/img/phone.svg" alt="Phone" className="icon" />
@@ -173,7 +174,7 @@ function Header() {
               <img src="/img/email.svg" alt="Email" className="icon" />
               welcome@rsistems.ro
             </a>
-            <a href="https://wa.me/40751088772?text=Bună! Vreau să încep să folosesc RSistems." className="cta-button" target="_blank" rel="noopener noreferrer" onClick={() => setMobileOpen(false)}>Începe acum</a>
+            <a href="https://wa.me/40751088772?text=Bună! Vreau să încep să folosesc RSistems." className="cta-button" target="_blank" rel="noopener noreferrer" onClick={() => setMobileOpen(false)}><Editable id="header.cta" defaultText="Începe acum" /></a>
           </div>
         </div>
       )}
@@ -189,12 +190,12 @@ function Header() {
           </button>
           <div className="login-header">
             <img src="/img/Logo.svg" alt="RSistems" className="login-logo" />
-            <h2 className="login-title">Acces Parteneri</h2>
-            <p className="login-subtitle">Autentifică-te pentru a vedea prețurile</p>
+            <h2 className="login-title"><Editable id="login.title" defaultText="Acces Parteneri" /></h2>
+            <p className="login-subtitle"><Editable id="login.subtitle" defaultText="Autentifică-te pentru a vedea prețurile" /></p>
           </div>
           <form className="login-form" onSubmit={handleLogin}>
             <div className="login-field">
-              <label className="login-label">Utilizator</label>
+              <label className="login-label"><Editable id="login.user" defaultText="Utilizator" /></label>
               <input
                 className="login-input"
                 type="text"
@@ -205,7 +206,7 @@ function Header() {
               />
             </div>
             <div className="login-field">
-              <label className="login-label">Parolă</label>
+              <label className="login-label"><Editable id="login.pass" defaultText="Parolă" /></label>
               <input
                 className="login-input"
                 type="password"
@@ -216,7 +217,7 @@ function Header() {
               />
             </div>
             {loginError && <p className="login-error">{loginError}</p>}
-            <button type="submit" className="login-submit">Autentificare</button>
+            <button type="submit" className="login-submit"><Editable id="login.submit" defaultText="Autentificare" /></button>
           </form>
         </div>
       </div>

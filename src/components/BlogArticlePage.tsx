@@ -5,6 +5,7 @@ import Header from './Header'
 import Footer from './Footer'
 import SEO from './SEO'
 import blogArticles, { type ArticleSection } from './blogArticlesData'
+import { Editable, EditableImage } from './ContentContext'
 
 const popularLinks = [
   { title: 'Top 5 Greșeli Care Încetinesc un Restaurant', href: '/blog/reducere-pierderi-horeca', readTime: '5 min' },
@@ -17,24 +18,25 @@ const categories = [
   'Gestiune HoReCa', 'POS & Fiscalizare', 'Digital Signage',
 ]
 
-function renderSection(s: ArticleSection, i: number) {
+function renderSection(s: ArticleSection, i: number, slug: string) {
+  const id = `blogarticle.${slug}.s.${i}`
   switch (s.type) {
     case 'h2':
-      return <h2 id={s.id} key={i} className="ba-h2">{s.text}</h2>
+      return <h2 id={s.id} key={i} className="ba-h2"><Editable id={id} defaultText={s.text} /></h2>
     case 'h3':
-      return <h3 key={i} className="ba-h3">{s.text}</h3>
+      return <h3 key={i} className="ba-h3"><Editable id={id} defaultText={s.text} /></h3>
     case 'p':
-      return <p key={i} className="ba-p">{s.text}</p>
+      return <p key={i} className="ba-p"><Editable id={id} defaultText={s.text} /></p>
     case 'ul':
       return (
         <ul key={i} className="ba-ul">
-          {s.items.map((item, j) => <li key={j}>{item}</li>)}
+          {s.items.map((item, j) => <li key={j}><Editable id={`${id}.${j}`} defaultText={item} /></li>)}
         </ul>
       )
     case 'highlight':
       return (
         <div key={i} className="ba-highlight">
-          <p>{s.text}</p>
+          <p><Editable id={id} defaultText={s.text} /></p>
         </div>
       )
     default:
@@ -117,24 +119,24 @@ function BlogArticlePage() {
       <section className="ba-hero">
         <div className="ba-hero-left">
           <div className="ba-breadcrumb">
-            <Link to="/">Acasă</Link>
+            <Link to="/"><Editable id="ba.breadcrumb.home" defaultText="Acasă" /></Link>
             <span>/</span>
-            <Link to="/blog">Blog</Link>
+            <Link to="/blog"><Editable id="ba.breadcrumb.blog" defaultText="Blog" /></Link>
             <span>/</span>
-            <span>{article.category}</span>
+            <span><Editable id={`blogarticle.${article.slug}.category`} defaultText={article.category} /></span>
           </div>
           <div className="ba-meta">
-            <span className="ba-category-tag">{article.category}</span>
+            <span className="ba-category-tag"><Editable id={`blogarticle.${article.slug}.category`} defaultText={article.category} /></span>
             <span className="ba-dot">·</span>
-            <span>{article.date}</span>
+            <span><Editable id={`blogarticle.${article.slug}.date`} defaultText={article.date} /></span>
             <span className="ba-dot">·</span>
-            <span>{article.readTime} lectură</span>
+            <span><Editable id={`blogarticle.${article.slug}.readtime`} defaultText={`${article.readTime} lectură`} /></span>
           </div>
-          <h1 className="ba-title">{article.title}</h1>
-          <p className="ba-intro">{article.intro}</p>
+          <h1 className="ba-title"><Editable id={`blogarticle.${article.slug}.title`} defaultText={article.title} /></h1>
+          <p className="ba-intro"><Editable id={`blogarticle.${article.slug}.intro`} defaultText={article.intro} /></p>
         </div>
         <div className="ba-hero-right">
-          <img src={article.img} alt={article.title} className="ba-hero-img" />
+          <EditableImage id={`blogarticle.${article.slug}.img`} src={article.img} alt={article.title} className="ba-hero-img" />
         </div>
       </section>
 
@@ -142,7 +144,7 @@ function BlogArticlePage() {
       <div className="ba-content-wrap">
         <article className="ba-article">
           {article.sections.flatMap((s, i) => {
-            const node = renderSection(s, i)
+            const node = renderSection(s, i, article.slug)
             const imgBreak = i === midPoint ? [
               <div key="ba-mid-img" className="ba-inline-img">
                 <img src={altImg} alt="" />
@@ -154,11 +156,11 @@ function BlogArticlePage() {
           {/* FAQ */}
           {article.faq.length > 0 && (
             <div className="ba-faq">
-              <h2 className="ba-h2" style={{ borderTop: 'none', marginTop: '3rem' }}>Întrebări Frecvente</h2>
+              <h2 className="ba-h2" style={{ borderTop: 'none', marginTop: '3rem' }}><Editable id="ba.faq.title" defaultText="Întrebări Frecvente" /></h2>
               {article.faq.map((f, i) => (
                 <div key={i} className="ba-faq-item">
-                  <h3 className="ba-faq-q">{f.q}</h3>
-                  <p className="ba-faq-a">{f.a}</p>
+                  <h3 className="ba-faq-q"><Editable id={`blogarticle.${article.slug}.faq.${i}.q`} defaultText={f.q} /></h3>
+                  <p className="ba-faq-a"><Editable id={`blogarticle.${article.slug}.faq.${i}.a`} defaultText={f.a} /></p>
                 </div>
               ))}
             </div>
@@ -166,15 +168,15 @@ function BlogArticlePage() {
 
           {/* CTA */}
           <div className="ba-cta">
-            <h3>Vrei să automatizezi afacerea ta?</h3>
-            <p>Contactează echipa RSistems și descoperă soluțiile potrivite pentru restaurantul, cafeneaua sau fast food-ul tău.</p>
+            <h3><Editable id="ba.cta.title" defaultText="Vrei să automatizezi afacerea ta?" /></h3>
+            <p><Editable id="ba.cta.desc" defaultText="Contactează echipa RSistems și descoperă soluțiile potrivite pentru restaurantul, cafeneaua sau fast food-ul tău." /></p>
             <a
               href="https://wa.me/40751088772?text=Bun%C4%83!+Vreau+s%C4%83+aflu+mai+multe+despre+automatizare+HoReCa."
               className="ba-cta-btn"
               target="_blank"
               rel="noopener noreferrer"
             >
-              Cere Consultanță Gratuită
+              <Editable id="ba.cta.btn" defaultText="Cere Consultanță Gratuită" />
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                 <path d="M3 8H13M13 8L8.5 3.5M13 8L8.5 12.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
               </svg>
@@ -187,7 +189,7 @@ function BlogArticlePage() {
           {/* Table of contents */}
           {toc.length > 0 && (
             <div className="ba-sidebar-box">
-              <h3 className="ba-sidebar-heading">Cuprins</h3>
+              <h3 className="ba-sidebar-heading"><Editable id="ba.sidebar.toc" defaultText="Cuprins" /></h3>
               <ul className="ba-toc-list">
                 {toc.map((h, i) => (
                   <li key={i}>
@@ -200,13 +202,13 @@ function BlogArticlePage() {
 
           {/* Popular */}
           <div className="ba-sidebar-box">
-            <h3 className="ba-sidebar-heading">Articole Populare</h3>
+            <h3 className="ba-sidebar-heading"><Editable id="ba.sidebar.popular" defaultText="Articole Populare" /></h3>
             <ul className="ba-popular-list">
               {popularLinks.map((p, i) => (
                 <li key={i}>
                   <Link to={p.href}>
-                    <strong>{p.title}</strong>
-                    <span className="ba-pop-time">{p.readTime}</span>
+                    <strong><Editable id={`ba.popular.${i}.title`} defaultText={p.title} /></strong>
+                    <span className="ba-pop-time"><Editable id={`ba.popular.${i}.time`} defaultText={p.readTime} /></span>
                   </Link>
                 </li>
               ))}
@@ -215,10 +217,10 @@ function BlogArticlePage() {
 
           {/* Categories */}
           <div className="ba-sidebar-box">
-            <h3 className="ba-sidebar-heading">Categorii</h3>
+            <h3 className="ba-sidebar-heading"><Editable id="ba.sidebar.categories" defaultText="Categorii" /></h3>
             <ul className="ba-cat-list">
               {categories.map((c, i) => (
-                <li key={i}><Link to="/blog">{c}</Link></li>
+                <li key={i}><Link to="/blog"><Editable id={`ba.category.${i}`} defaultText={c} /></Link></li>
               ))}
             </ul>
           </div>
@@ -226,15 +228,15 @@ function BlogArticlePage() {
           {/* Contact CTA */}
           <div className="ba-sidebar-cta">
             <div className="ba-sidebar-cta-icon">💬</div>
-            <h4>Ai nevoie de o soluție personalizată?</h4>
-            <p>Experții RSistems sunt disponibili pentru o consultanță gratuită.</p>
+            <h4><Editable id="ba.sidebar.cta.title" defaultText="Ai nevoie de o soluție personalizată?" /></h4>
+            <p><Editable id="ba.sidebar.cta.desc" defaultText="Experții RSistems sunt disponibili pentru o consultanță gratuită." /></p>
             <a
               href="https://wa.me/40751088772"
               className="ba-sidebar-cta-btn"
               target="_blank"
               rel="noopener noreferrer"
             >
-              Contactează-ne
+              <Editable id="ba.sidebar.cta.btn" defaultText="Contactează-ne" />
             </a>
           </div>
         </aside>
@@ -243,15 +245,15 @@ function BlogArticlePage() {
       {/* ── Related articles ── */}
       {related.length > 0 && (
         <section className="ba-related">
-          <h2 className="ba-related-heading">Articole Similare</h2>
+          <h2 className="ba-related-heading"><Editable id="ba.related.heading" defaultText="Articole Similare" /></h2>
           <div className="ba-related-grid">
             {related.map((a, i) => (
               <Link key={i} to={`/blog/${a.slug}`} className="ba-related-card">
-                <img src={a.img} alt={a.title} className="ba-related-img" />
+                <EditableImage id={`blogarticle.${a.slug}.img`} src={a.img} alt={a.title} className="ba-related-img" />
                 <div className="ba-related-body">
-                  <span className="ba-related-cat">{a.category}</span>
-                  <h3>{a.title}</h3>
-                  <span className="ba-related-time">{a.readTime}</span>
+                  <span className="ba-related-cat"><Editable id={`blogarticle.${a.slug}.category`} defaultText={a.category} /></span>
+                  <h3><Editable id={`blogarticle.${a.slug}.title`} defaultText={a.title} /></h3>
+                  <span className="ba-related-time"><Editable id={`blogarticle.${a.slug}.readtime`} defaultText={a.readTime} /></span>
                 </div>
               </Link>
             ))}
@@ -262,8 +264,7 @@ function BlogArticlePage() {
       {/* ── SEO text ── */}
       <section className="ba-seo-text">
         <p>
-          RSistems oferă soluții complete de automatizare HoReCa pentru restaurante, cafenele, baruri, fast food-uri
-          și lanțuri multi-location din România. Sisteme POS profesionale, gestiune integrată, digital signage și suport tehnic dedicat.
+          <Editable id="ba.seo.text" defaultText="RSistems oferă soluții complete de automatizare HoReCa pentru restaurante, cafenele, baruri, fast food-uri și lanțuri multi-location din România. Sisteme POS profesionale, gestiune integrată, digital signage și suport tehnic dedicat." />
         </p>
       </section>
 

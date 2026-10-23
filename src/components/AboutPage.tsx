@@ -4,6 +4,7 @@ import './AboutPage.css'
 import Header from './Header'
 import Footer from './Footer'
 import SEO from './SEO'
+import { Editable, EditableImage } from './ContentContext'
 
 const values = [
   {
@@ -103,45 +104,45 @@ function AboutPage() {
       <section className="ab-hero">
         <div className="ab-hero-inner">
           <div className="ab-hero-left" data-animate>
-            <span className="ab-tag">Despre noi</span>
+            <span className="ab-tag"><Editable id="about.hero.tag" defaultText="Despre noi" /></span>
             <h1 className="ab-hero-h1">
-              Automatizăm HoReCa<br />din România
+              <Editable id="about.hero.title.1" defaultText="Automatizăm HoReCa" /><br /><Editable id="about.hero.title.2" defaultText="din România" />
             </h1>
             <p className="ab-hero-p">
-              Din 2018 ajutăm restaurante, cafenele și baruri să funcționeze mai eficient — cu sisteme POS, gestiune stocuri, kitchen display și integrare fiscală, toate dintr-un singur ecosistem.
+              <Editable id="about.hero.desc" defaultText="Din 2018 ajutăm restaurante, cafenele și baruri să funcționeze mai eficient — cu sisteme POS, gestiune stocuri, kitchen display și integrare fiscală, toate dintr-un singur ecosistem." />
             </p>
             <div className="ab-hero-actions">
-              <a href="https://wa.me/40751088772" className="ab-btn-primary" target="_blank" rel="noopener noreferrer">Discută cu noi</a>
-              <Link to="/preturi" className="ab-btn-ghost">Vezi prețuri</Link>
+              <a href="https://wa.me/40751088772" className="ab-btn-primary" target="_blank" rel="noopener noreferrer"><Editable id="about.hero.btn.1" defaultText="Discută cu noi" /></a>
+              <Link to="/preturi" className="ab-btn-ghost"><Editable id="about.hero.btn.2" defaultText="Vezi prețuri" /></Link>
             </div>
           </div>
           <div className="ab-hero-right">
             <div className="ab-hero-card">
-              <img src="/img/clienti.svg" alt="" className="ab-hero-card-icon" />
+              <EditableImage id="about.card.1.img" src="/img/clienti.svg" alt="" className="ab-hero-card-icon" />
               <div className="ab-hero-card-text">
                 <span className="ab-hero-card-val" data-count="220" data-suffix="+" data-start="0">0+</span>
-                <span className="ab-hero-card-lbl">Clienți activi</span>
+                <span className="ab-hero-card-lbl"><Editable id="about.card.1.label" defaultText="Clienți activi" /></span>
               </div>
             </div>
             <div className="ab-hero-card">
-              <img src="/img/stea.svg" alt="" className="ab-hero-card-icon" />
+              <EditableImage id="about.card.2.img" src="/img/stea.svg" alt="" className="ab-hero-card-icon" />
               <div className="ab-hero-card-text">
                 <span className="ab-hero-card-val" data-count="8" data-suffix="+" data-start="0">0+</span>
-                <span className="ab-hero-card-lbl">Ani experiență</span>
+                <span className="ab-hero-card-lbl"><Editable id="about.card.2.label" defaultText="Ani experiență" /></span>
               </div>
             </div>
             <div className="ab-hero-card">
-              <img src="/img/suport.svg" alt="" className="ab-hero-card-icon" />
+              <EditableImage id="about.card.3.img" src="/img/suport.svg" alt="" className="ab-hero-card-icon" />
               <div className="ab-hero-card-text">
-                <span className="ab-hero-card-val">24/7</span>
-                <span className="ab-hero-card-lbl">Suport dedicat</span>
+                <span className="ab-hero-card-val"><Editable id="about.card.3.val" defaultText="24/7" /></span>
+                <span className="ab-hero-card-lbl"><Editable id="about.card.3.label" defaultText="Suport dedicat" /></span>
               </div>
             </div>
             <div className="ab-hero-card">
-              <img src="/img/implementare.svg" alt="" className="ab-hero-card-icon" />
+              <EditableImage id="about.card.4.img" src="/img/implementare.svg" alt="" className="ab-hero-card-icon" />
               <div className="ab-hero-card-text">
                 <span className="ab-hero-card-val" data-count="2018" data-start="2010">2010</span>
-                <span className="ab-hero-card-lbl">An fondare</span>
+                <span className="ab-hero-card-lbl"><Editable id="about.card.4.label" defaultText="An fondare" /></span>
               </div>
             </div>
           </div>
@@ -152,13 +153,13 @@ function AboutPage() {
       <section className="ab-story" data-animate>
         <div className="ab-story-wrap">
           <div className="ab-story-text">
-            <span className="ab-section-tag">Povestea noastră</span>
-            <h2 className="ab-section-h2">Cine suntem</h2>
-            <p>RSistems s-a născut în 2018 din dorința de a simplifica operațiunile zilnice ale afacerilor HoReCa. Am văzut restaurante luptând cu procese manuale, erori de comunicare între sală și bucătărie și lipsă totală de vizibilitate asupra costurilor.</p>
-            <p>Astăzi oferim un ecosistem complet — de la sistemul POS și gestiunea stocurilor, până la kitchen display, comenzi digitale și integrare cu casele de marcat fiscale — toate conectate, toate gândite pentru HoReCa.</p>
+            <span className="ab-section-tag"><Editable id="about.story.tag" defaultText="Povestea noastră" /></span>
+            <h2 className="ab-section-h2"><Editable id="about.story.title" defaultText="Cine suntem" /></h2>
+            <p><Editable id="about.story.p1" defaultText="RSistems s-a născut în 2018 din dorința de a simplifica operațiunile zilnice ale afacerilor HoReCa. Am văzut restaurante luptând cu procese manuale, erori de comunicare între sală și bucătărie și lipsă totală de vizibilitate asupra costurilor." /></p>
+            <p><Editable id="about.story.p2" defaultText="Astăzi oferim un ecosistem complet — de la sistemul POS și gestiunea stocurilor, până la kitchen display, comenzi digitale și integrare cu casele de marcat fiscale — toate conectate, toate gândite pentru HoReCa." /></p>
           </div>
           <div className="ab-story-visual">
-            <img src="/img/despre.svg" alt="RSistems HoReCa" className="ab-story-img" />
+            <EditableImage id="about.story.img" src="/img/despre.svg" alt="RSistems HoReCa" className="ab-story-img" />
           </div>
         </div>
       </section>
@@ -167,19 +168,19 @@ function AboutPage() {
       <section className="ab-values" data-animate>
         <div className="ab-values-wrap">
           <div className="ab-values-header">
-            <span className="ab-section-tag">Valorile noastre</span>
-            <h2 className="ab-section-h2">De ce RSistems</h2>
-            <p className="ab-values-sub">Suntem parteneri pe termen lung, nu furnizori de software. Asta înseamnă că succesul afacerii tale contează pentru noi la fel de mult.</p>
+            <span className="ab-section-tag"><Editable id="about.values.tag" defaultText="Valorile noastre" /></span>
+            <h2 className="ab-section-h2"><Editable id="about.values.title" defaultText="De ce RSistems" /></h2>
+            <p className="ab-values-sub"><Editable id="about.values.sub" defaultText="Suntem parteneri pe termen lung, nu furnizori de software. Asta înseamnă că succesul afacerii tale contează pentru noi la fel de mult." /></p>
           </div>
           <div className="ab-values-grid">
             {values.map((v, i) => (
               <div key={i} className="ab-value-item">
                 <div className="ab-value-icon-wrap">
-                  <img src={v.icon} alt="" className="ab-value-icon" />
+                  <EditableImage id={`about.value.${i}.img`} src={v.icon} alt="" className="ab-value-icon" />
                 </div>
                 <div className="ab-value-body">
-                  <h3>{v.title}</h3>
-                  <p>{v.desc}</p>
+                  <h3><Editable id={`about.value.${i}.title`} defaultText={v.title} /></h3>
+                  <p><Editable id={`about.value.${i}.desc`} defaultText={v.desc} /></p>
                 </div>
               </div>
             ))}
@@ -191,8 +192,8 @@ function AboutPage() {
       <section className="ab-contact" data-animate>
         <div className="ab-contact-wrap">
           <div className="ab-contact-header">
-            <h2>Suntem la dispoziția ta</h2>
-            <p>Contactează-ne pentru o demonstrație gratuită sau pentru orice întrebare despre soluțiile noastre.</p>
+            <h2><Editable id="about.contact.title" defaultText="Suntem la dispoziția ta" /></h2>
+            <p><Editable id="about.contact.sub" defaultText="Contactează-ne pentru o demonstrație gratuită sau pentru orice întrebare despre soluțiile noastre." /></p>
           </div>
           <div className="ab-contact-cards">
             <a href="tel:+40751088772" className="ab-contact-card">
@@ -200,8 +201,8 @@ function AboutPage() {
                 <img src="/img/phone.svg" alt="" />
               </div>
               <div>
-                <div className="ab-contact-label">Telefon</div>
-                <div className="ab-contact-val">+40 751 088 772</div>
+                <div className="ab-contact-label"><Editable id="about.contact.1.label" defaultText="Telefon" /></div>
+                <div className="ab-contact-val"><Editable id="about.contact.1.val" defaultText="+40 751 088 772" /></div>
               </div>
             </a>
             <a href="mailto:welcome@rsistems.ro" className="ab-contact-card">
@@ -209,8 +210,8 @@ function AboutPage() {
                 <img src="/img/email.svg" alt="" />
               </div>
               <div>
-                <div className="ab-contact-label">Email</div>
-                <div className="ab-contact-val">welcome@rsistems.ro</div>
+                <div className="ab-contact-label"><Editable id="about.contact.2.label" defaultText="Email" /></div>
+                <div className="ab-contact-val"><Editable id="about.contact.2.val" defaultText="welcome@rsistems.ro" /></div>
               </div>
             </a>
             <a href="https://wa.me/40751088772" className="ab-contact-card" target="_blank" rel="noopener noreferrer">
@@ -218,8 +219,8 @@ function AboutPage() {
                 <img src="/img/planeta.svg" alt="" />
               </div>
               <div>
-                <div className="ab-contact-label">WhatsApp</div>
-                <div className="ab-contact-val">Disponibil 24/7</div>
+                <div className="ab-contact-label"><Editable id="about.contact.3.label" defaultText="WhatsApp" /></div>
+                <div className="ab-contact-val"><Editable id="about.contact.3.val" defaultText="Disponibil 24/7" /></div>
               </div>
             </a>
           </div>

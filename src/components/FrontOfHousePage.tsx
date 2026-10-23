@@ -3,6 +3,7 @@ import './FrontOfHousePage.css'
 import Header from './Header'
 import Footer from './Footer'
 import SEO from './SEO'
+import { Editable, EditableImage } from './ContentContext'
 
 const partnerLogos = [
   '/img/logodesktop-1.svg',  '/img/logodesktop-2.svg',  '/img/logodesktop-3.svg',
@@ -238,16 +239,15 @@ function FrontOfHousePage() {
         <img src="/img/tip-bg.svg" alt="" className="foh-hero-bg" />
         <div className="foh-hero-content">
           <h1 className="foh-hero-heading">
-            Software<br />
-            pentru restaurant<br />
-            <span className="foh-hero-accent">Front-of-House</span>
+            <Editable id="foh.hero.title.1" defaultText="Software" /><br />
+            <Editable id="foh.hero.title.2" defaultText="pentru restaurant" /><br />
+            <span className="foh-hero-accent"><Editable id="foh.hero.accent" defaultText="Front-of-House" /></span>
           </h1>
           <p className="foh-hero-description">
-            Gestionează toate comenzile într-un singur loc, fără a avea nevoie de mai multe dispozitive.
-            Servește mai rapid. Îmbunătățiți eficiența și susțineți creșterea pe termen lung.
+            <Editable id="foh.hero.desc" defaultText="Gestionează toate comenzile într-un singur loc, fără a avea nevoie de mai multe dispozitive. Servește mai rapid. Îmbunătățiți eficiența și susțineți creșterea pe termen lung." />
           </p>
           <a href="https://wa.me/40751088772?text=Bun%C4%83!%20Vreau%20s%C4%83%20%C3%AEncep%20s%C4%83%20folosesc%20RSistems." className="foh-hero-btn" target="_blank" rel="noopener noreferrer">
-            Începe acum
+            <Editable id="foh.hero.btn" defaultText="Începe acum" />
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
               <path d="M3 8H13M13 8L8.5 3.5M13 8L8.5 12.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
@@ -267,7 +267,7 @@ function FrontOfHousePage() {
               const isLarge   = realIndex >= 9 && realIndex <= 12
               return (
                 <div key={index} className={`carousel-item${isLarge ? ' carousel-item-large' : ''}`}>
-                  <img src={logo} alt={`Partner ${realIndex + 1}`} />
+                  <EditableImage id={`foh.logo.${realIndex}`} src={logo} alt={`Partner ${realIndex + 1}`} />
                 </div>
               )
             })}
@@ -285,15 +285,15 @@ function FrontOfHousePage() {
               className={`foh-tab-box${activeTab === tab.id ? ' active' : ''}`}
               onClick={() => handleTabChange(tab.id)}
             >
-              {tab.label}
+              <Editable id={`foh.tab.${tab.id}.label`} defaultText={tab.label} />
             </button>
           ))}
         </div>
 
         {/* Tab body */}
         <div className="foh-tab-body" data-animate>
-          <h2 className="foh-product-title">{currentTab.title}</h2>
-          <p className="foh-product-desc">{currentTab.description}</p>
+          <h2 className="foh-product-title"><Editable id={`foh.tab.${activeTab}.title`} defaultText={currentTab.title} /></h2>
+          <p className="foh-product-desc"><Editable id={`foh.tab.${activeTab}.desc`} defaultText={currentTab.description} /></p>
 
           {/* Sub-tabs */}
           <div className="foh-subtab-bar">
@@ -303,7 +303,7 @@ function FrontOfHousePage() {
                 className={`foh-subtab-btn${activeSubTab === st.id ? ' active' : ''}`}
                 onClick={() => setActiveSubTab(st.id)}
               >
-                {st.label}
+                <Editable id={`foh.subtab.${st.id}.label`} defaultText={st.label} />
               </button>
             ))}
           </div>
@@ -311,13 +311,13 @@ function FrontOfHousePage() {
           {/* Sub-tab content */}
           <div className="foh-subtab-content">
             <div className="foh-subtab-left">
-              <h3 className="foh-subtab-heading">{currentSubTab.heading}</h3>
+              <h3 className="foh-subtab-heading"><Editable id={`foh.subtab.${activeSubTab}.heading`} defaultText={currentSubTab.heading} /></h3>
               {currentSubTab.paragraphs.map((p, i) => (
-                <p key={i} className="foh-subtab-para">{p}</p>
+                <p key={i} className="foh-subtab-para"><Editable id={`foh.subtab.${activeSubTab}.p.${i}`} defaultText={p} /></p>
               ))}
             </div>
             <div className="foh-subtab-right">
-              <img src="/img/image-1.svg" alt={currentSubTab.heading} className="foh-subtab-img" />
+              <EditableImage id={`foh.subtab.${activeSubTab}.img`} src="/img/image-1.svg" alt={currentSubTab.heading} className="foh-subtab-img" />
             </div>
           </div>
         </div>
@@ -328,17 +328,16 @@ function FrontOfHousePage() {
         {/* Left 66% — white with text */}
         <div className="foh-platform-left">
           <h2 className="foh-platform-heading">
-            Ruleaza întreaga ta<br />
-            afacere pe o<br />
-            singura platforma
+            <Editable id="foh.platform.title.1" defaultText="Ruleaza întreaga ta" /><br />
+            <Editable id="foh.platform.title.2" defaultText="afacere pe o" /><br />
+            <Editable id="foh.platform.title.3" defaultText="singura platforma" />
           </h2>
           <div className="foh-platform-divider" />
           <p className="foh-platform-desc">
-            RSistems este un sistem POS și de management pentru restaurante, care utilizează analiza
-            datelor pentru a oferi mai multă putere afacerilor din domeniul serviciilor alimentare.
+            <Editable id="foh.platform.desc" defaultText="RSistems este un sistem POS și de management pentru restaurante, care utilizează analiza datelor pentru a oferi mai multă putere afacerilor din domeniul serviciilor alimentare." />
           </p>
           <a href="https://wa.me/40751088772?text=Bun%C4%83!%20Vreau%20s%C4%83%20%C3%AEncep%20s%C4%83%20folosesc%20RSistems." className="foh-platform-btn" target="_blank" rel="noopener noreferrer">
-            Începe acum
+            <Editable id="foh.platform.btn" defaultText="Începe acum" />
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
               <path d="M3 8H13M13 8L8.5 3.5M13 8L8.5 12.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
@@ -350,21 +349,21 @@ function FrontOfHousePage() {
           <div className="foh-stats-dark-card">
             <div className="foh-stat-card">
               <img src="/img/serv.svg" alt="" className="foh-stat-icon" />
-              <div className="foh-stat-number">50+</div>
-              <p className="foh-stat-desc">Reducere a costurilor alimentare datorita controlului în timp real</p>
+              <div className="foh-stat-number"><Editable id="foh.stat.1.val" defaultText="50+" /></div>
+              <p className="foh-stat-desc"><Editable id="foh.stat.1.desc" defaultText="Reducere a costurilor alimentare datorita controlului în timp real" /></p>
             </div>
             <div className="foh-stats-divider" />
             <div className="foh-stat-card">
               <img src="/img/serv.svg" alt="" className="foh-stat-icon" />
-              <div className="foh-stat-number">50+</div>
-              <p className="foh-stat-desc">Reducere a costurilor alimentare datorita controlului în timp real</p>
+              <div className="foh-stat-number"><Editable id="foh.stat.2.val" defaultText="50+" /></div>
+              <p className="foh-stat-desc"><Editable id="foh.stat.2.desc" defaultText="Reducere a costurilor alimentare datorita controlului în timp real" /></p>
             </div>
             <div className="foh-stat-dots-col">
               <img src="/img/puncte.svg" alt="" className="foh-stats-dots" />
             </div>
           </div>
           <div className="foh-platform-images">
-            <img src="/img/stanga.svg" alt="" className="foh-platform-img" />
+            <EditableImage id="foh.platform.img.left" src="/img/stanga.svg" alt="" className="foh-platform-img" />
             <div className="foh-mid-card">
               <div className="foh-mid-item">
                 <img src="/img/Quality.svg" alt="" className="foh-mid-icon" />
@@ -383,7 +382,7 @@ function FrontOfHousePage() {
                 <div><div className="foh-mid-title">Scalable growth</div><div className="foh-mid-sub">Growth</div></div>
               </div>
             </div>
-            <img src="/img/drepata.svg" alt="" className="foh-platform-img" />
+            <EditableImage id="foh.platform.img.right" src="/img/drepata.svg" alt="" className="foh-platform-img" />
           </div>
         </div>
       </section>
@@ -399,12 +398,12 @@ function FrontOfHousePage() {
             >
               <div className="foh-faq-row">
                 <img src={faqIcons[idx] ?? faqIcons[0]} alt="" className="foh-faq-icon" />
-                <span className="foh-faq-q">{idx + 1}. {item.q}</span>
+                <span className="foh-faq-q">{idx + 1}. <Editable id={`foh.faq.${idx}.q`} defaultText={item.q} /></span>
                 <span className="foh-faq-chevron" aria-hidden="true" />
               </div>
               <div className="foh-faq-answer-wrap">
                 <div className="foh-faq-answer-inner">
-                  <p className="foh-faq-answer">{item.a}</p>
+                  <p className="foh-faq-answer"><Editable id={`foh.faq.${idx}.a`} defaultText={item.a} /></p>
                 </div>
               </div>
             </div>
@@ -413,7 +412,7 @@ function FrontOfHousePage() {
 
         <div className="foh-contact-form">
           <div className="foh-form-group">
-            <label>Telefon de serviciu</label>
+            <label><Editable id="foh.form.phone" defaultText="Telefon de serviciu" /></label>
             <input
               type="tel"
               value={formData.phone}
@@ -422,7 +421,7 @@ function FrontOfHousePage() {
           </div>
           <div className="foh-form-row">
             <div className="foh-form-group">
-              <label>Nume</label>
+              <label><Editable id="foh.form.lastname" defaultText="Nume" /></label>
               <input
                 type="text"
                 value={formData.lastName}
@@ -430,7 +429,7 @@ function FrontOfHousePage() {
               />
             </div>
             <div className="foh-form-group">
-              <label>Prenume</label>
+              <label><Editable id="foh.form.firstname" defaultText="Prenume" /></label>
               <input
                 type="text"
                 value={formData.firstName}
@@ -439,7 +438,7 @@ function FrontOfHousePage() {
             </div>
           </div>
           <div className="foh-form-group">
-            <label>Adresă de e-mail de serviciu</label>
+            <label><Editable id="foh.form.email" defaultText="Adresă de e-mail de serviciu" /></label>
             <input
               type="email"
               value={formData.email}
@@ -451,10 +450,10 @@ function FrontOfHousePage() {
             onClick={handleSubmit}
             disabled={formStatus === 'sending'}
           >
-            {formStatus === 'sending' ? 'Se trimite...' : formStatus === 'sent' ? 'Trimis ✓' : 'Trimite'}
+            {formStatus === 'sending' ? <Editable id="foh.form.sending" defaultText="Se trimite..." /> : formStatus === 'sent' ? 'Trimis ✓' : <Editable id="foh.form.submit" defaultText="Trimite" />}
           </button>
-          {formStatus === 'sent'  && <p className="foh-form-success">Mesajul a fost trimis cu succes!</p>}
-          {formStatus === 'error' && <p className="foh-form-error">Eroare la trimitere. Încearcă din nou.</p>}
+          {formStatus === 'sent'  && <p className="foh-form-success"><Editable id="foh.form.success" defaultText="Mesajul a fost trimis cu succes!" /></p>}
+          {formStatus === 'error' && <p className="foh-form-error"><Editable id="foh.form.error" defaultText="Eroare la trimitere. Încearcă din nou." /></p>}
         </div>
       </section>
 

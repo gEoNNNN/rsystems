@@ -3,6 +3,7 @@ import './BlogPage.css'
 import Header from './Header'
 import Footer from './Footer'
 import SEO from './SEO'
+import { Editable, EditableImage } from './ContentContext'
 
 const featured = {
   title: 'Cum Automatizarea HoReCa Crește Profitul și Reduce Pierderile',
@@ -106,8 +107,8 @@ function BlogPage() {
       <section className="blog-hero">
         <img src="/img/blogbg.svg" alt="" className="blog-hero-bg" />
         <div className="blog-hero-content">
-          <h1 className="blog-hero-heading">Descoperă articolele RSistems pentru industria HoReCa</h1>
-          <p className="blog-hero-sub">Ghiduri practice, soluții inteligente și strategii moderne pentru restaurante, cafenele, baruri și retail. Află cum automatizarea îți poate reduce costurile, accelera servirea și crește profitabilitatea afacerii.</p>
+          <h1 className="blog-hero-heading"><Editable id="blog.hero.title" defaultText="Descoperă articolele RSistems pentru industria HoReCa" /></h1>
+          <p className="blog-hero-sub"><Editable id="blog.hero.sub" defaultText="Ghiduri practice, soluții inteligente și strategii moderne pentru restaurante, cafenele, baruri și retail. Află cum automatizarea îți poate reduce costurile, accelera servirea și crește profitabilitatea afacerii." /></p>
         </div>
       </section>
 
@@ -115,15 +116,15 @@ function BlogPage() {
       <section className="blog-featured-wrap" data-animate>
         <div className="blog-featured">
           <div className="blog-featured-inner">
-            <h2 className="blog-featured-title">{featured.title}</h2>
-            <p className="blog-featured-sub">{featured.subtitle}</p>
+            <h2 className="blog-featured-title"><Editable id="blog.featured.title" defaultText={featured.title} /></h2>
+            <p className="blog-featured-sub"><Editable id="blog.featured.sub" defaultText={featured.subtitle} /></p>
             <div className="blog-featured-meta">
-              <span>{featured.date}</span>
+              <span><Editable id="blog.featured.date" defaultText={featured.date} /></span>
               <span>·</span>
-              <span>{featured.readTime}</span>
+              <span><Editable id="blog.featured.readtime" defaultText={featured.readTime} /></span>
             </div>
             <a href={featured.href} className="blog-featured-btn">
-              Citește articolul complet
+              <Editable id="blog.featured.btn" defaultText="Citește articolul complet" />
               <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
                 <path d="M3 8H13M13 8L8.5 3.5M13 8L8.5 12.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
               </svg>
@@ -135,23 +136,23 @@ function BlogPage() {
       {/* ── Main content ── */}
       <section className="blog-main" data-animate>
         <div className="blog-articles">
-          <h2 className="blog-articles-heading">Articole Recente</h2>
+          <h2 className="blog-articles-heading"><Editable id="blog.articles.heading" defaultText="Articole Recente" /></h2>
           <div className="blog-list" data-stagger>
             {articles.map((a, i) => (
               <div key={i} className="blog-card">
-                <img src={a.img} alt={a.title} className="blog-card-img" />
+                <EditableImage id={`blog.article.${i}.img`} src={a.img} alt={a.title} className="blog-card-img" />
                 <div className="blog-card-body">
                   <div className="blog-card-meta">
-                    <span>{a.category}</span>
+                    <span><Editable id={`blog.article.${i}.category`} defaultText={a.category} /></span>
                     <span>·</span>
-                    <span>{a.readTime}</span>
+                    <span><Editable id={`blog.article.${i}.readtime`} defaultText={a.readTime} /></span>
                     <span>·</span>
-                    <span className="blog-card-date">{a.date}</span>
+                    <span className="blog-card-date"><Editable id={`blog.article.${i}.date`} defaultText={a.date} /></span>
                   </div>
-                  <h3 className="blog-card-title">{a.title}</h3>
-                  <p className="blog-card-desc">{a.desc}</p>
+                  <h3 className="blog-card-title"><Editable id={`blog.article.${i}.title`} defaultText={a.title} /></h3>
+                  <p className="blog-card-desc"><Editable id={`blog.article.${i}.desc`} defaultText={a.desc} /></p>
                   <a href={a.href} className="blog-card-link">
-                    Citește
+                    <Editable id="blog.article.btn" defaultText="Citește" />
                     <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
                       <path d="M3 8H13M13 8L8.5 3.5M13 8L8.5 12.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                     </svg>
@@ -165,26 +166,26 @@ function BlogPage() {
         {/* ── Sidebar ── */}
         <aside className="blog-sidebar">
           <div className="blog-sidebar-box">
-            <h3 className="blog-sidebar-heading">Populare</h3>
+            <h3 className="blog-sidebar-heading"><Editable id="blog.sidebar.popular" defaultText="Populare" /></h3>
             <div className="blog-sidebar-divider" />
             <ul className="blog-sidebar-list">
               {popular.map((p, i) => (
                 <li key={i}>
                   <a href="#">
-                    <strong>{p.title}</strong>
-                    <span>{p.desc}</span>
-                    <span className="blog-pop-time">{p.readTime}</span>
+                    <strong><Editable id={`blog.popular.${i}.title`} defaultText={p.title} /></strong>
+                    <span><Editable id={`blog.popular.${i}.desc`} defaultText={p.desc} /></span>
+                    <span className="blog-pop-time"><Editable id={`blog.popular.${i}.time`} defaultText={p.readTime} /></span>
                   </a>
                 </li>
               ))}
             </ul>
           </div>
           <div className="blog-sidebar-box">
-            <h3 className="blog-sidebar-heading">Categorii</h3>
+            <h3 className="blog-sidebar-heading"><Editable id="blog.sidebar.categories" defaultText="Categorii" /></h3>
             <div className="blog-sidebar-divider" />
             <ul className="blog-sidebar-list">
               {categories.map((c, i) => (
-                <li key={i}><a href="#">{c}</a></li>
+                <li key={i}><a href="#"><Editable id={`blog.category.${i}`} defaultText={c} /></a></li>
               ))}
             </ul>
           </div>
@@ -193,7 +194,7 @@ function BlogPage() {
 
       {/* ── SEO Footer Text ── */}
       <section className="blog-seo-text" data-animate>
-        <p>Blogul RSistems oferă informații actuale despre automatizare HoReCa, sisteme POS, gestiune inteligentă, fiscalizare, digital signage și tehnologii moderne pentru restaurante, cafenele, baruri și retail. Publicăm constant ghiduri practice, studii de caz și soluții reale pentru optimizarea afacerilor din România.</p>
+        <p><Editable id="blog.seo.text" defaultText="Blogul RSistems oferă informații actuale despre automatizare HoReCa, sisteme POS, gestiune inteligentă, fiscalizare, digital signage și tehnologii moderne pentru restaurante, cafenele, baruri și retail. Publicăm constant ghiduri practice, studii de caz și soluții reale pentru optimizarea afacerilor din România." /></p>
       </section>
 
       <Footer />

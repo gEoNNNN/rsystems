@@ -40,6 +40,15 @@ export type CategoryEntry = {
   products: Product[]
 }
 
+export const ACTIVE_CATEGORY_SLUGS = [
+  'pos-pc',
+  'imprimante',
+  'cantare-comerciale',
+  'scanare-coduri-de-bare',
+  'sistem-numarare-vizitatori',
+  'case-de-autoservire',
+]
+
 export const CATEGORY_MAP: Record<string, CategoryEntry> = {
   'pos-pc':                             { label: 'POS/PC Specializat',                   icon: '/img/iPOS.svg',           products: (posData as any).products.filter((p: any) => p.category === 'Sistem POS' && p.slug !== 'pos-terminal-beetle-ipos-plus-diebold-nixdorf') },
   'imprimante':                         { label: 'Imprimante',                            icon: '/img/iImprimante.svg',    products: (imprimanteData as any).products.filter((p: any) => p.title === 'RPrinter 421 L') },

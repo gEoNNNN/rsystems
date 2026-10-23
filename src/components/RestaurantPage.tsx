@@ -4,6 +4,7 @@ import SEO from './SEO'
 import './RestaurantPage.css'
 import Header from './Header'
 import Footer from './Footer'
+import { Editable, EditableImage } from './ContentContext'
 
 const faqIcons = [
   '/img/stea1.svg',
@@ -192,17 +193,15 @@ function RestaurantPage() {
         <img src="/img/tip-bg.svg" alt="" className="rp-hero-bg" />
         <div className="rp-hero-content">
           <h1 className="rp-hero-heading">
-            Administrează-ți restaurantul<br />
-            mai simplu, mai rapid și mai eficient
+            <Editable id="rp.hero.title.1" defaultText="Administrează-ți restaurantul" /><br />
+            <Editable id="rp.hero.title.2" defaultText="mai simplu, mai rapid și mai eficient" />
           </h1>
-          <p className="rp-hero-accent">cu o platformă POS unificată</p>
+          <p className="rp-hero-accent"><Editable id="rp.hero.accent" defaultText="cu o platformă POS unificată" /></p>
           <p className="rp-hero-description">
-            De la cafenele și pizzerii până la restaurante, baruri, food trucks sau lanțuri HoReCa,
-            sistemul POS RSistems te ajută să controlezi comenzile, vânzările, stocurile și
-            operațiunile zilnice dintr-un singur loc.
+            <Editable id="rp.hero.desc" defaultText="De la cafenele și pizzerii până la restaurante, baruri, food trucks sau lanțuri HoReCa, sistemul POS RSistems te ajută să controlezi comenzile, vânzările, stocurile și operațiunile zilnice dintr-un singur loc." />
           </p>
           <a href="https://wa.me/40751088772?text=Bun%C4%83!%20Vreau%20s%C4%83%20%C3%AEncep%20s%C4%83%20folosesc%20RSistems." className="rp-hero-btn" target="_blank" rel="noopener noreferrer">
-            Începe acum
+            <Editable id="rp.hero.btn" defaultText="Începe acum" />
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
               <path d="M3 8H13M13 8L8.5 3.5M13 8L8.5 12.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
@@ -220,7 +219,7 @@ function RestaurantPage() {
               onClick={() => setActiveItem(item.id)}
             >
               <img src={item.icon} alt={item.label} className="rp-sidebar-icon" />
-              <span>{item.label}</span>
+              <span><Editable id={`rp.menu.${item.id}`} defaultText={item.label} /></span>
             </button>
           ))}
         </aside>
@@ -230,34 +229,35 @@ function RestaurantPage() {
             const active = menuItems.find(i => i.id === activeItem)!
             return (
               <>
-                <h2 className="rp-content-title" data-animate>{content?.heroTitle ?? active.label}</h2>
-                <img
+                <h2 className="rp-content-title" data-animate><Editable id={`rp.${activeItem}.heroTitle`} defaultText={content?.heroTitle ?? active.label} /></h2>
+                <EditableImage
+                  id={`rp.${activeItem}.bg`}
                   src={active.bg}
                   alt={active.label}
                   className="rp-content-img"
                 />
                 <div className="rp-info-row" data-stagger>
                   <div className="rp-info-col">
-                    <h3>Ce este automatizarea?</h3>
+                    <h3><Editable id="rp.info.title" defaultText="Ce este automatizarea?" /></h3>
                     <p className="rp-info-preview">
                       {(() => {
                         const full = content?.description ?? 'Automatizarea înseamnă digitalizarea tuturor operațiunilor zilnice: comenzi prin POS touchscreen, bon fiscal, transmitere comenzi, gestiune stocuri și monitorizare vânzări în timp real.'
                         const preview = full.slice(0, 40) + (full.length > 40 ? '...' : '')
-                        return descOpen ? full : preview
+                        return descOpen ? <Editable id={`rp.${activeItem}.description`} defaultText={full} /> : preview
                       })()}
                     </p>
                     <button
                       className={`rp-info-more-btn${descOpen ? ' open' : ''}`}
                       onClick={() => setDescOpen(o => !o)}
                     >
-                      <span>{descOpen ? 'Ascunde' : 'Citește mai mult'}</span>
+                      <span>{descOpen ? <Editable id="rp.info.less" defaultText="Ascunde" /> : <Editable id="rp.info.more" defaultText="Citește mai mult" />}</span>
                       <svg className="rp-info-chevron" width="12" height="8" viewBox="0 0 12 8" fill="none">
                         <path d="M1 1L6 6L11 1" stroke="#1FB6B2" strokeWidth="2" strokeLinecap="round"/>
                       </svg>
                     </button>
                   </div>
                   <div className="rp-info-col">
-                    <h3>Funcționalități cheie</h3>
+                    <h3><Editable id="rp.info.features" defaultText="Funcționalități cheie" /></h3>
                     {(() => {
                       const bullets = content?.bullets ?? [
                         'Gestionare comenzi în timp real',
@@ -269,12 +269,12 @@ function RestaurantPage() {
                       return (
                         <>
                           <ul>
-                            {bullets.slice(0, 1).map((b, i) => <li key={i}>{b}</li>)}
+                            {bullets.slice(0, 1).map((b, i) => <li key={i}><Editable id={`rp.${activeItem}.bullet.${i}`} defaultText={b} /></li>)}
                           </ul>
                           <div className={`rp-info-collapse${bulletsOpen ? ' open' : ''}`}>
                             <div className="rp-info-collapse-inner">
                               <ul>
-                                {bullets.slice(1).map((b, i) => <li key={i}>{b}</li>)}
+                                {bullets.slice(1).map((b, i) => <li key={i}><Editable id={`rp.${activeItem}.bullet.${i + 1}`} defaultText={b} /></li>)}
                               </ul>
                             </div>
                           </div>
@@ -282,7 +282,7 @@ function RestaurantPage() {
                             className={`rp-info-more-btn${bulletsOpen ? ' open' : ''}`}
                             onClick={() => setBulletsOpen(o => !o)}
                           >
-                            <span>{bulletsOpen ? 'Ascunde' : 'Citește mai mult'}</span>
+                            <span>{bulletsOpen ? <Editable id="rp.info.less" defaultText="Ascunde" /> : <Editable id="rp.info.more" defaultText="Citește mai mult" />}</span>
                             <svg className="rp-info-chevron" width="12" height="8" viewBox="0 0 12 8" fill="none">
                               <path d="M1 1L6 6L11 1" stroke="#1FB6B2" strokeWidth="2" strokeLinecap="round"/>
                             </svg>
@@ -301,14 +301,14 @@ function RestaurantPage() {
       {/* Benefits */}
       <section className="rp-benefits" data-animate>
         <h2 className="rp-benefits-title">
-          Beneficii pentru {menuItems.find(i => i.id === activeItem)?.label.toLowerCase()}
+          <Editable id="rp.benefits.title" defaultText="Beneficii pentru " />{menuItems.find(i => i.id === activeItem)?.label.toLowerCase()}
         </h2>
         <div className="rp-benefits-grid">
           {benefits.map((b, idx) => (
             <div key={idx} className="rp-benefit-card">
               <img src={b.icon} alt={b.title} className="rp-benefit-icon" />
-              <h3>{b.title}</h3>
-              <p>{b.desc}</p>
+              <h3><Editable id={`rp.benefit.${idx}.title`} defaultText={b.title} /></h3>
+              <p><Editable id={`rp.benefit.${idx}.desc`} defaultText={b.desc} /></p>
             </div>
           ))}
         </div>
@@ -317,22 +317,23 @@ function RestaurantPage() {
       {/* De ce alegi RSistems */}
       <section className="rp-why">
         <div className="rp-why-left" data-animate>
-          <h2 className="rp-why-title">De ce alegi compania RSistems</h2>
-          <p className="rp-why-subtitle">Soluții complete care aduc eficiență, creștere și clienți mulțumiți.</p>
+          <h2 className="rp-why-title"><Editable id="rp.why.title" defaultText="De ce alegi compania RSistems" /></h2>
+          <p className="rp-why-subtitle"><Editable id="rp.why.subtitle" defaultText="Soluții complete care aduc eficiență, creștere și clienți mulțumiți." /></p>
           <div className="rp-why-cards" data-stagger>
             {(content?.whyReasons ?? whyFallback).map((r, i) => (
               <div key={i} className="rp-why-card">
                 <span className="rp-why-card-num">{String(i + 1).padStart(2, '0')}</span>
                 <div className="rp-why-card-body">
-                  <h3 className="rp-why-card-title">{r.title}</h3>
-                  <p className="rp-why-card-desc">{r.desc}</p>
+                  <h3 className="rp-why-card-title"><Editable id={`rp.${activeItem}.why.${i}.title`} defaultText={r.title} /></h3>
+                  <p className="rp-why-card-desc"><Editable id={`rp.${activeItem}.why.${i}.desc`} defaultText={r.desc} /></p>
                 </div>
               </div>
             ))}
           </div>
         </div>
         <div className="rp-why-right">
-          <img
+          <EditableImage
+            id={`rp.${activeItem}.bg2`}
             src={menuItems.find(i => i.id === activeItem)?.bg2 ?? ''}
             alt="De ce RSistems"
             className="rp-why-img"
@@ -351,12 +352,12 @@ function RestaurantPage() {
             >
               <div className="rp-faq-row">
                 <img src={faqIcons[idx] ?? faqIcons[0]} alt="" className="rp-faq-icon" />
-                <span className="rp-faq-q">{idx + 1}. {item.q}</span>
+                <span className="rp-faq-q">{idx + 1}. <Editable id={`rp.${activeItem}.faq.${idx}.q`} defaultText={item.q} /></span>
                 <span className="rp-faq-chevron" aria-hidden="true" />
               </div>
               <div className="rp-faq-answer-wrap">
                 <div className="rp-faq-answer-inner">
-                  <p className="rp-faq-answer">{item.a}</p>
+                  <p className="rp-faq-answer"><Editable id={`rp.${activeItem}.faq.${idx}.a`} defaultText={item.a} /></p>
                 </div>
               </div>
             </div>
@@ -365,7 +366,7 @@ function RestaurantPage() {
 
         <div className="rp-contact-form">
           <div className="rp-form-group">
-            <label>Telefon de serviciu</label>
+            <label><Editable id="rp.form.phone" defaultText="Telefon de serviciu" /></label>
             <input
               type="tel"
               placeholder=""
@@ -376,7 +377,7 @@ function RestaurantPage() {
           </div>
           <div className="rp-form-row">
             <div className="rp-form-group">
-              <label>Nume</label>
+              <label><Editable id="rp.form.lastname" defaultText="Nume" /></label>
               <input
                 type="text"
                 placeholder=""
@@ -385,7 +386,7 @@ function RestaurantPage() {
               />
             </div>
             <div className="rp-form-group">
-              <label>Prenume</label>
+              <label><Editable id="rp.form.firstname" defaultText="Prenume" /></label>
               <input
                 type="text"
                 placeholder=""
@@ -395,7 +396,7 @@ function RestaurantPage() {
             </div>
           </div>
           <div className="rp-form-group">
-            <label>Adresă de e-mail de serviciu</label>
+            <label><Editable id="rp.form.email" defaultText="Adresă de e-mail de serviciu" /></label>
             <input
               type="email"
               placeholder=""
@@ -409,10 +410,10 @@ function RestaurantPage() {
             onClick={handleSubmit}
             disabled={formStatus === 'sending'}
           >
-            {formStatus === 'sending' ? 'Se trimite...' : formStatus === 'sent' ? 'Trimis ✓' : 'Trimite'}
+            {formStatus === 'sending' ? <Editable id="rp.form.sending" defaultText="Se trimite..." /> : formStatus === 'sent' ? 'Trimis ✓' : <Editable id="rp.form.submit" defaultText="Trimite" />}
           </button>
-          {formStatus === 'sent' && <p className="rp-form-success">Mesajul a fost trimis cu succes!</p>}
-          {formStatus === 'error' && <p className="rp-form-error">Eroare la trimitere. Încearcă din nou.</p>}
+          {formStatus === 'sent' && <p className="rp-form-success"><Editable id="rp.form.success" defaultText="Mesajul a fost trimis cu succes!" /></p>}
+          {formStatus === 'error' && <p className="rp-form-error"><Editable id="rp.form.error" defaultText="Eroare la trimitere. Încearcă din nou." /></p>}
         </div>
       </section>
 

@@ -4,6 +4,7 @@ import Header from './Header'
 import Footer from './Footer'
 import SEO from './SEO'
 import { FiDollarSign, FiAward } from 'react-icons/fi'
+import { Editable, EditableImage } from './ContentContext'
 
 const partnerLogos = [
   '/img/logoparteneri/27.sushi_master_png.png',
@@ -67,37 +68,37 @@ function ParteneriPage() {
         <div className="parteneri-hero-container">
           <div className="parteneri-hero-left">
             <h1 className="parteneri-hero-title">
-              Construim viitorul<br/>
-              <span className="parteneri-hero-accent">HoReCa</span> împreună
+              <Editable id="part.hero.title.1" defaultText="Construim viitorul" /><br/>
+              <span className="parteneri-hero-accent"><Editable id="part.hero.accent" defaultText="HoReCa" /></span> <Editable id="part.hero.title.2" defaultText="împreună" />
             </h1>
             <p className="parteneri-hero-subtitle">
-              Oferă clienților tăi soluții performante pentru automatizarea restaurantelor și descoperă o nouă sursă de venit.
+              <Editable id="part.hero.sub" defaultText="Oferă clienților tăi soluții performante pentru automatizarea restaurantelor și descoperă o nouă sursă de venit." />
             </p>
             <div className="parteneri-hero-stats">
               <div className="parteneri-hero-stat">
-                <span className="parteneri-hero-stat-val">500+</span>
-                <span className="parteneri-hero-stat-label">Clienți deserviți</span>
+                <span className="parteneri-hero-stat-val"><Editable id="part.stat.1.val" defaultText="500+" /></span>
+                <span className="parteneri-hero-stat-label"><Editable id="part.stat.1.label" defaultText="Clienți deserviți" /></span>
               </div>
               <div className="parteneri-hero-stat-sep" />
               <div className="parteneri-hero-stat">
-                <span className="parteneri-hero-stat-val">30+</span>
-                <span className="parteneri-hero-stat-label">Parteneri activi</span>
+                <span className="parteneri-hero-stat-val"><Editable id="part.stat.2.val" defaultText="30+" /></span>
+                <span className="parteneri-hero-stat-label"><Editable id="part.stat.2.label" defaultText="Parteneri activi" /></span>
               </div>
               <div className="parteneri-hero-stat-sep" />
               <div className="parteneri-hero-stat">
-                <span className="parteneri-hero-stat-val">24h</span>
-                <span className="parteneri-hero-stat-label">Timp de răspuns</span>
+                <span className="parteneri-hero-stat-val"><Editable id="part.stat.3.val" defaultText="24h" /></span>
+                <span className="parteneri-hero-stat-label"><Editable id="part.stat.3.label" defaultText="Timp de răspuns" /></span>
               </div>
             </div>
             <div className="parteneri-hero-btns">
               <a href="#formular" className="parteneri-hero-btn" onClick={scrollTo('formular')}>
-                Devino partener
+                <Editable id="part.hero.btn.1" defaultText="Devino partener" />
                 <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
                   <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
               </a>
               <a href="#cum-functioneaza" className="parteneri-hero-btn-ghost" onClick={scrollTo('cum-functioneaza')}>
-                Cum funcționează
+                <Editable id="part.hero.btn.2" defaultText="Cum funcționează" />
                 <svg width="15" height="15" viewBox="0 0 20 20" fill="none">
                   <path d="M10 5v10M5 12.5L10 17.5L15 12.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
@@ -107,19 +108,19 @@ function ParteneriPage() {
           <div className="parteneri-hero-right">
             <div className="parteneri-hero-img-wrap">
               <div className="parteneri-hero-img-glow" />
-              <img src="/img/pos-1.jpg" alt="Parteneriat RSistems" className="parteneri-hero-image" />
+              <EditableImage id="part.hero.img" src="/img/pos-1.jpg" alt="Parteneriat RSistems" className="parteneri-hero-image" />
               <div className="parteneri-hero-card parteneri-hero-card--tl">
                 <div className="parteneri-hero-card-icon"><FiDollarSign size={22} color="#1fb6b2" /></div>
                 <div className="parteneri-hero-card-text">
-                  <span className="parteneri-hero-card-val">Comisioane atractive</span>
-                  <span className="parteneri-hero-card-sub">La fiecare client recomandat</span>
+                  <span className="parteneri-hero-card-val"><Editable id="part.hero.card.1.val" defaultText="Comisioane atractive" /></span>
+                  <span className="parteneri-hero-card-sub"><Editable id="part.hero.card.1.sub" defaultText="La fiecare client recomandat" /></span>
                 </div>
               </div>
               <div className="parteneri-hero-card parteneri-hero-card--br">
                 <div className="parteneri-hero-card-icon"><FiAward size={22} color="#1fb6b2" /></div>
                 <div className="parteneri-hero-card-text">
-                  <span className="parteneri-hero-card-val">Partener certificat</span>
-                  <span className="parteneri-hero-card-sub">Training & materiale incluse</span>
+                  <span className="parteneri-hero-card-val"><Editable id="part.hero.card.2.val" defaultText="Partener certificat" /></span>
+                  <span className="parteneri-hero-card-sub"><Editable id="part.hero.card.2.sub" defaultText="Training & materiale incluse" /></span>
                 </div>
               </div>
             </div>
@@ -129,24 +130,24 @@ function ParteneriPage() {
 
       <section className="parteneri-logos" data-animate>
         <div className="parteneri-logos-header">
-          <h2 className="parteneri-logos-title">Partenerii noștri de încredere</h2>
+          <h2 className="parteneri-logos-title"><Editable id="part.logos.title" defaultText="Partenerii noștri de încredere" /></h2>
         </div>
         <LogoCarousel logos={partnerLogos} />
       </section>
 
       <section className="parteneri-benefits" data-animate>
         <div className="parteneri-benefits-header">
-          <p className="parteneri-section-eyebrow">De ce să devii partener RSistems</p>
-          <h2 className="parteneri-benefits-title">Avantaje pentru tine și clienții tăi</h2>
+          <p className="parteneri-section-eyebrow"><Editable id="part.benefits.eyebrow" defaultText="De ce să devii partener RSistems" /></p>
+          <h2 className="parteneri-benefits-title"><Editable id="part.benefits.title" defaultText="Avantaje pentru tine și clienții tăi" /></h2>
         </div>
         <div className="parteneri-benefits-grid" data-stagger>
           <div className="parteneri-benefit-card">
             <div className="parteneri-benefit-icon">
               <img src="/img/comenzi.svg" alt="Soluții complete" />
             </div>
-            <h3 className="parteneri-benefit-title">Soluții complete HoReCa</h3>
+            <h3 className="parteneri-benefit-title"><Editable id="part.benefit.0.title" defaultText="Soluții complete HoReCa" /></h3>
             <p className="parteneri-benefit-text">
-              Acces la un portofoliu complet de software și hardware pentru restaurante, cafenele și baruri.
+              <Editable id="part.benefit.0.text" defaultText="Acces la un portofoliu complet de software și hardware pentru restaurante, cafenele și baruri." />
             </p>
           </div>
 
@@ -154,9 +155,9 @@ function ParteneriPage() {
             <div className="parteneri-benefit-icon">
               <img src="/img/rapoarte.svg" alt="Parteneriat profitabil" />
             </div>
-            <h3 className="parteneri-benefit-title">Parteneriat profitabil</h3>
+            <h3 className="parteneri-benefit-title"><Editable id="part.benefit.1.title" defaultText="Parteneriat profitabil" /></h3>
             <p className="parteneri-benefit-text">
-              Creează o nouă sursă de venit și câștigă comisioane atractive din fiecare proiect sau client recomandat.
+              <Editable id="part.benefit.1.text" defaultText="Creează o nouă sursă de venit și câștigă comisioane atractive din fiecare proiect sau client recomandat." />
             </p>
           </div>
 
@@ -164,9 +165,9 @@ function ParteneriPage() {
             <div className="parteneri-benefit-icon">
               <img src="/img/suport.svg" alt="Suport dedicat" />
             </div>
-            <h3 className="parteneri-benefit-title">Suport dedicat</h3>
+            <h3 className="parteneri-benefit-title"><Editable id="part.benefit.2.title" defaultText="Suport dedicat" /></h3>
             <p className="parteneri-benefit-text">
-              Echipa noastră tehnici și de vânzări te ajută la fiecare pas, de la prezentare până la implementare.
+              <Editable id="part.benefit.2.text" defaultText="Echipa noastră tehnici și de vânzări te ajută la fiecare pas, de la prezentare până la implementare." />
             </p>
           </div>
 
@@ -174,9 +175,9 @@ function ParteneriPage() {
             <div className="parteneri-benefit-icon">
               <img src="/img/optimizare.svg" alt="Training și certificare" />
             </div>
-            <h3 className="parteneri-benefit-title">Training și certificare</h3>
+            <h3 className="parteneri-benefit-title"><Editable id="part.benefit.3.title" defaultText="Training și certificare" /></h3>
             <p className="parteneri-benefit-text">
-              Instruire completă pe produse și acces la materiale de marketing pentru a-ți prezenta oferta.
+              <Editable id="part.benefit.3.text" defaultText="Instruire completă pe produse și acces la materiale de marketing pentru a-ți prezenta oferta." />
             </p>
           </div>
 
@@ -184,9 +185,9 @@ function ParteneriPage() {
             <div className="parteneri-benefit-icon">
               <img src="/img/integrare.svg" alt="Marketing și materiale" />
             </div>
-            <h3 className="parteneri-benefit-title">Marketing și materiale dedicate</h3>
+            <h3 className="parteneri-benefit-title"><Editable id="part.benefit.4.title" defaultText="Marketing și materiale dedicate" /></h3>
             <p className="parteneri-benefit-text">
-              Beneficiezi de materiale promoționale, prezentări și suport pentru promovarea soluțiilor RSistems.
+              <Editable id="part.benefit.4.text" defaultText="Beneficiezi de materiale promoționale, prezentări și suport pentru promovarea soluțiilor RSistems." />
             </p>
           </div>
 
@@ -198,9 +199,9 @@ function ParteneriPage() {
                 <line x1="12" y1="22.08" x2="12" y2="12" stroke="#1fb6b2" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
               </svg>
             </div>
-            <h3 className="parteneri-benefit-title">Flexibilitate în colaborare</h3>
+            <h3 className="parteneri-benefit-title"><Editable id="part.benefit.5.title" defaultText="Flexibilitate în colaborare" /></h3>
             <p className="parteneri-benefit-text">
-              Adaptăm programul de parteneriat la nevoile tale specifice și ale clienților tăi.
+              <Editable id="part.benefit.5.text" defaultText="Adaptăm programul de parteneriat la nevoile tale specifice și ale clienților tăi." />
             </p>
           </div>
         </div>
@@ -209,108 +210,75 @@ function ParteneriPage() {
       <section className="parteneri-program" data-animate>
         <div className="parteneri-program-split">
           <div className="parteneri-program-left">
-            <p className="parteneri-section-eyebrow">Pentru cine este programul</p>
-            <h2 className="parteneri-program-title">Căutăm parteneri ambițioși ca tine</h2>
+            <p className="parteneri-section-eyebrow"><Editable id="part.program.eyebrow" defaultText="Pentru cine este programul" /></p>
+            <h2 className="parteneri-program-title"><Editable id="part.program.title" defaultText="Căutăm parteneri ambițioși ca tine" /></h2>
             <div className="parteneri-program-list">
-              <div className="parteneri-program-item">
-                <div className="parteneri-program-check">✓</div>
-                <span>Integratori IT și software</span>
-              </div>
-              <div className="parteneri-program-item">
-                <div className="parteneri-program-check">✓</div>
-                <span>Consultanți și specialiști POS</span>
-              </div>
-              <div className="parteneri-program-item">
-                <div className="parteneri-program-check">✓</div>
-                <span>Distribuitori de echipamente</span>
-              </div>
-              <div className="parteneri-program-item">
-                <div className="parteneri-program-check">✓</div>
-                <span>Agenți de marketing și digitalizare</span>
-              </div>
+              {['Integratori IT și software', 'Consultanți și specialiști POS', 'Distribuitori de echipamente', 'Agenți de marketing și digitalizare'].map((item, i) => (
+                <div className="parteneri-program-item" key={i}>
+                  <div className="parteneri-program-check">✓</div>
+                  <span><Editable id={`part.program.item.${i}`} defaultText={item} /></span>
+                </div>
+              ))}
             </div>
           </div>
           <div className="parteneri-program-right">
-            <img src="/img/tip-bg.svg" alt="Program parteneriat" className="parteneri-program-image" />
+            <EditableImage id="part.program.img" src="/img/tip-bg.svg" alt="Program parteneriat" className="parteneri-program-image" />
           </div>
         </div>
       </section>
 
       <section className="parteneri-process" id="cum-functioneaza" data-animate>
         <div className="parteneri-process-header">
-          <h2 className="parteneri-process-title">Cum funcționează</h2>
-          <p className="parteneri-process-subtitle">Un proces simplu, beneficii reale</p>
+          <h2 className="parteneri-process-title"><Editable id="part.process.title" defaultText="Cum funcționează" /></h2>
+          <p className="parteneri-process-subtitle"><Editable id="part.process.subtitle" defaultText="Un proces simplu, beneficii reale" /></p>
         </div>
         <div className="parteneri-process-grid" data-stagger>
-          <div className="parteneri-process-step">
-            <div className="parteneri-process-number">1</div>
-            <div className="parteneri-process-content">
-              <h3 className="parteneri-process-step-title">Completezi formularul</h3>
-              <p className="parteneri-process-text">
-                Trimite cererea și contactează-ne. Echipa noastră te va contacta în maximum 24h.
-              </p>
+          {[
+            { n: '1', t: 'Completezi formularul', d: 'Trimite cererea și contactează-ne. Echipa noastră te va contacta în maximum 24h.', center: false },
+            { n: '2', t: 'Discutăm colaborarea', d: 'Stabilim împreună condițiile de parteneriat și îți trimitem toate detaliile contractuale.', center: false },
+            { n: '3', t: 'Devii partener', d: 'Semnăm contractul de parteneriat și îți oferim acces la platformă și materiale de training.', center: false },
+            { n: '4', t: 'Începi să vinzi', d: 'Promovezi soluțiile RSistems, iar noi te ajutăm cu suport tehnic și la fiecare pas.', center: true },
+          ].map((s, i) => (
+            <div className={`parteneri-process-step${s.center ? ' parteneri-process-step--center' : ''}`} key={i}>
+              <div className="parteneri-process-number">{s.n}</div>
+              <div className="parteneri-process-content">
+                <h3 className="parteneri-process-step-title"><Editable id={`part.step.${i}.title`} defaultText={s.t} /></h3>
+                <p className="parteneri-process-text">
+                  <Editable id={`part.step.${i}.text`} defaultText={s.d} />
+                </p>
+              </div>
             </div>
-          </div>
-
-          <div className="parteneri-process-step">
-            <div className="parteneri-process-number">2</div>
-            <div className="parteneri-process-content">
-              <h3 className="parteneri-process-step-title">Discutăm colaborarea</h3>
-              <p className="parteneri-process-text">
-                Stabilim împreună condițiile de parteneriat și îți trimitem toate detaliile contractuale.
-              </p>
-            </div>
-          </div>
-
-          <div className="parteneri-process-step">
-            <div className="parteneri-process-number">3</div>
-            <div className="parteneri-process-content">
-              <h3 className="parteneri-process-step-title">Devii partener</h3>
-              <p className="parteneri-process-text">
-                Semnăm contractul de parteneriat și îți oferim acces la platformă și materiale de training.
-              </p>
-            </div>
-          </div>
-
-          <div className="parteneri-process-step parteneri-process-step--center">
-            <div className="parteneri-process-number">4</div>
-            <div className="parteneri-process-content">
-              <h3 className="parteneri-process-step-title">Începi să vinzi</h3>
-              <p className="parteneri-process-text">
-                Promovezi soluțiile RSistems, iar noi te ajutăm cu suport tehnic și la fiecare pas.
-              </p>
-            </div>
-          </div>
+          ))}
         </div>
       </section>
 
       <section className="parteneri-form-section" id="formular" data-animate>
         <div className="parteneri-form-container">
           <div className="parteneri-form-left">
-            <h2 className="parteneri-form-title">Mai să colaborăm</h2>
+            <h2 className="parteneri-form-title"><Editable id="part.form.title" defaultText="Mai să colaborăm" /></h2>
             <p className="parteneri-form-subtitle">
-              Completează formularul sau contactează-ne direct și echipa noastră îți va răspunde în cel mai scurt timp pentru a discuta despre parteneriat.
+              <Editable id="part.form.subtitle" defaultText="Completează formularul sau contactează-ne direct și echipa noastră îți va răspunde în cel mai scurt timp pentru a discuta despre parteneriat." />
             </p>
             <div className="parteneri-form-contact">
               <div className="parteneri-form-contact-item">
                 <img src="/img/suport.svg" alt="Phone" />
                 <div>
-                  <div className="parteneri-form-contact-label">Răspuns rapid</div>
-                  <div className="parteneri-form-contact-value">Te contactăm în maximum 24h</div>
+                  <div className="parteneri-form-contact-label"><Editable id="part.contact.0.label" defaultText="Răspuns rapid" /></div>
+                  <div className="parteneri-form-contact-value"><Editable id="part.contact.0.value" defaultText="Te contactăm în maximum 24h" /></div>
                 </div>
               </div>
               <div className="parteneri-form-contact-item">
                 <img src="/img/comenzi.svg" alt="Email" />
                 <div>
-                  <div className="parteneri-form-contact-label">Parteneriat pe termen lung</div>
-                  <div className="parteneri-form-contact-value">Construim împreună o relație de durată</div>
+                  <div className="parteneri-form-contact-label"><Editable id="part.contact.1.label" defaultText="Parteneriat pe termen lung" /></div>
+                  <div className="parteneri-form-contact-value"><Editable id="part.contact.1.value" defaultText="Construim împreună o relație de durată" /></div>
                 </div>
               </div>
               <div className="parteneri-form-contact-item">
                 <img src="/img/optimizare.svg" alt="Location" />
                 <div>
-                  <div className="parteneri-form-contact-label">Consultanță și suport</div>
-                  <div className="parteneri-form-contact-value">Echipă dedicată pentru parteneri</div>
+                  <div className="parteneri-form-contact-label"><Editable id="part.contact.2.label" defaultText="Consultanță și suport" /></div>
+                  <div className="parteneri-form-contact-value"><Editable id="part.contact.2.value" defaultText="Echipă dedicată pentru parteneri" /></div>
                 </div>
               </div>
             </div>
@@ -320,7 +288,7 @@ function ParteneriPage() {
             <form className="parteneri-form" onSubmit={handleSubmit}>
               <div className="parteneri-form-row">
                 <div className="parteneri-form-group">
-                  <label className="parteneri-form-label">Nume*</label>
+                  <label className="parteneri-form-label"><Editable id="part.form.name" defaultText="Nume*" /></label>
                   <input
                     type="text"
                     className="parteneri-form-input"
@@ -331,7 +299,7 @@ function ParteneriPage() {
                   />
                 </div>
                 <div className="parteneri-form-group">
-                  <label className="parteneri-form-label">Email*</label>
+                  <label className="parteneri-form-label"><Editable id="part.form.email" defaultText="Email*" /></label>
                   <input
                     type="email"
                     className="parteneri-form-input"
@@ -345,7 +313,7 @@ function ParteneriPage() {
 
               <div className="parteneri-form-row">
                 <div className="parteneri-form-group">
-                  <label className="parteneri-form-label">Telefon*</label>
+                  <label className="parteneri-form-label"><Editable id="part.form.phone" defaultText="Telefon*" /></label>
                   <input
                     type="tel"
                     className="parteneri-form-input"
@@ -356,7 +324,7 @@ function ParteneriPage() {
                   />
                 </div>
                 <div className="parteneri-form-group">
-                  <label className="parteneri-form-label">Companie</label>
+                  <label className="parteneri-form-label"><Editable id="part.form.company" defaultText="Companie" /></label>
                   <input
                     type="text"
                     className="parteneri-form-input"
@@ -368,7 +336,7 @@ function ParteneriPage() {
               </div>
 
               <div className="parteneri-form-group">
-                <label className="parteneri-form-label">Tip de activitate*</label>
+                <label className="parteneri-form-label"><Editable id="part.form.activity" defaultText="Tip de activitate*" /></label>
                 <select
                   className="parteneri-form-select"
                   value={formData.activity}
@@ -385,7 +353,7 @@ function ParteneriPage() {
               </div>
 
               <div className="parteneri-form-group">
-                <label className="parteneri-form-label">Mesaj</label>
+                <label className="parteneri-form-label"><Editable id="part.form.message" defaultText="Mesaj" /></label>
                 <textarea
                   className="parteneri-form-textarea"
                   placeholder="Spune-ne mai multe despre tine și despre cum vrei să colaborăm..."
@@ -398,10 +366,10 @@ function ParteneriPage() {
               <div className="parteneri-form-footer">
                 <label className="parteneri-form-checkbox">
                   <input type="checkbox" required />
-                  <span>Sunt de acord cu prelucrarea datelor personale. Citește <a href="/confidentialitate">Politica de confidențialitate</a></span>
+                  <span><Editable id="part.form.consent" defaultText="Sunt de acord cu prelucrarea datelor personale. Citește " /><a href="/confidentialitate"><Editable id="part.form.consent.link" defaultText="Politica de confidențialitate" /></a></span>
                 </label>
                 <button type="submit" className="parteneri-form-submit">
-                  Trimite solicitarea
+                  <Editable id="part.form.submit" defaultText="Trimite solicitarea" />
                   <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
                     <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                   </svg>
@@ -414,9 +382,9 @@ function ParteneriPage() {
 
       <section className="parteneri-cta" data-animate>
         <div className="parteneri-cta-content">
-          <h2 className="parteneri-cta-title">Vrei să dezvoltăm împreună piața HoReCa?</h2>
+          <h2 className="parteneri-cta-title"><Editable id="part.cta.title" defaultText="Vrei să dezvoltăm împreună piața HoReCa?" /></h2>
           <p className="parteneri-cta-text">
-            Contactează-ne acum și descoperă cum putem construi un parteneriat de succes.
+            <Editable id="part.cta.text" defaultText="Contactează-ne acum și descoperă cum putem construi un parteneriat de succes." />
           </p>
           <a
             href="https://wa.me/40751088772?text=Bună! Vreau să devin partener RSistems."
@@ -424,7 +392,7 @@ function ParteneriPage() {
             rel="noopener noreferrer"
             className="parteneri-cta-btn"
           >
-            Devino partener acum
+            <Editable id="part.cta.btn" defaultText="Devino partener acum" />
           </a>
         </div>
       </section>
@@ -453,7 +421,7 @@ function LogoCarousel({ logos }: { logos: string[] }) {
       <div className="logo-carousel-track" ref={trackRef}>
         {[...logos, ...logos].map((logo, i) => (
           <div key={i} className="logo-carousel-item">
-            <img src={logo} alt="Partner logo" />
+            <EditableImage id={`part.logo.${i % logos.length}`} src={logo} alt="Partner logo" />
           </div>
         ))}
       </div>
