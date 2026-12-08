@@ -1,34 +1,13 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
 import './AdminPage.css'
 import { CATEGORY_MAP, type Product } from './productsData'
+import { clearSession, getCmsSession, saveSession, type CmsSession, type CmsUser } from './cmsSession'
 
 const DRAFT_KEY = 'rsistems.cms.draft'
-const ADMIN_KEY = 'rsistems.cms.admin'
 const PRODUCTS_DRAFT_KEY = 'rsistems.cms.productsDraft'
-const LOGIN_ATTEMPTS_KEY = 'rsistems.cms.loginAttempts'
-const ADMIN_PASSWORD = 'rs2026adminpass@'
+const DEV_PASSWORD = 'rs2026adminpass@'
 
-type LoginResult = { ok: true } | { ok: false; lockedUntil: number }
-
-type LoginAttempts = { fails: number; lockUntil: number }
-
-function readLoginAttempts(): LoginAttempts {
-  try {
-    const parsed = JSON.parse(localStorage.getItem(LOGIN_ATTEMPTS_KEY) ?? 'null')
-    if (parsed && typeof parsed.fails === 'number') {
-      return { fails: parsed.fails, lockUntil: typeof parsed.lockUntil === 'number' ? parsed.lockUntil : 0 }
-    }
-    return { fails: 0, lockUntil: 0 }
-  } catch {
-    return { fails: 0, lockUntil: 0 }
-  }
-}
-
-function lockDuration(fails: number): number {
-  if (fails >= 5) return 10 * 60 * 60 * 1000
-  if (fails >= 3) return 5 * 60 * 1000
-  return 10 * 1000
-}
+type LoginResult = { ok: true } | { ok: false; error: string }
 
 type ContentMap = Record<string, string>
 export type StoredProduct = Product & { categorySlug: string }
@@ -36,9 +15,10 @@ type ProductsDelta = { deleted: string[]; added: StoredProduct[]; restored: stri
 
 type ContentContextType = {
   isAdmin: boolean
+  currentUser: CmsUser | null
   editMode: boolean
   setEditMode: (v: boolean) => void
-  login: (password: string) => LoginResult
+  login: (user: string, password: string) => Promise<LoginResult>
   logout: () => void
   get: (id: string, fallback: string) => string
   setValue: (id: string, value: string) => void
@@ -65,9 +45,10 @@ type ContentContextType = {
 
 const ContentContext = createContext<ContentContextType>({
   isAdmin: false,
+  currentUser: null,
   editMode: false,
   setEditMode: () => {},
-  login: () => ({ ok: false as const, lockedUntil: 0 }),
+  login: async () => ({ ok: false as const, error: '' }),
   logout: () => {},
   get: (_id, fallback) => fallback,
   setValue: () => {},
@@ -142,7 +123,8 @@ export function ContentProvider({ children }: { children: ReactNode }) {
   const [draft, setDraft] = useState<ContentMap>(readDraft)
   const [publishedProducts, setPublishedProducts] = useState<ProductsDelta>({ deleted: [], added: [], restored: [] })
   const [productsDraft, setProductsDraft] = useState<ProductsDelta>(readProductsDraft)
-  const [isAdmin, setIsAdmin] = useState(() => localStorage.getItem(ADMIN_KEY) === 'true')
+  const [session, setSession] = useState<CmsSession | null>(getCmsSession)
+  const isAdmin = session !== null
   const [editMode, setEditMode] = useState(false)
   const [publishing, setPublishing] = useState(false)
 
@@ -191,26 +173,52 @@ export function ContentProvider({ children }: { children: ReactNode }) {
     localStorage.setItem(PRODUCTS_DRAFT_KEY, JSON.stringify(next))
   }
 
-  const login = (password: string): LoginResult => {
-    const attempts = readLoginAttempts()
-    if (attempts.lockUntil > Date.now()) {
-      return { ok: false, lockedUntil: attempts.lockUntil }
+  const login = async (user: string, password: string): Promise<LoginResult> => {
+    const username = user.trim().toLowerCase()
+    try {
+      const res = await fetch('/api.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'login', user: username, pass: password }),
+      })
+      const data = (await res.json().catch(() => null)) as
+        | { ok?: boolean; token?: string; user?: CmsUser; exp?: number; error?: string }
+        | null
+      if (res.ok && data?.ok && data.token && data.user && typeof data.exp === 'number') {
+        const next: CmsSession = { ...data.user, token: data.token, exp: data.exp }
+        saveSession(next)
+        setSession(next)
+        return { ok: true }
+      }
+      return { ok: false, error: data?.error ?? 'Autentificare eșuată.' }
+    } catch {
+      // Fără PHP în development: un singur cont local, doar pe localhost.
+      const dev = ['localhost', '127.0.0.1'].includes(window.location.hostname)
+      if (dev && username === 'admin' && password === DEV_PASSWORD) {
+        const next: CmsSession = {
+          user: 'admin',
+          name: 'Administrator (dev)',
+          token: 'dev',
+          exp: Math.floor(Date.now() / 1000) + 12 * 3600,
+        }
+        saveSession(next)
+        setSession(next)
+        return { ok: true }
+      }
+      return { ok: false, error: 'Serverul de autentificare nu răspunde. Verifică api.php pe host.' }
     }
-    if (password === ADMIN_PASSWORD) {
-      localStorage.removeItem(LOGIN_ATTEMPTS_KEY)
-      localStorage.setItem(ADMIN_KEY, 'true')
-      setIsAdmin(true)
-      return { ok: true }
-    }
-    const fails = attempts.fails + 1
-    const lockedUntil = Date.now() + lockDuration(fails)
-    localStorage.setItem(LOGIN_ATTEMPTS_KEY, JSON.stringify({ fails, lockedUntil }))
-    return { ok: false, lockedUntil }
   }
 
   const logout = () => {
-    localStorage.removeItem(ADMIN_KEY)
-    setIsAdmin(false)
+    if (session && session.token !== 'dev') {
+      void fetch('/api.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'logout', token: session.token }),
+      }).catch(() => {})
+    }
+    clearSession()
+    setSession(null)
     setEditMode(false)
   }
 
@@ -316,10 +324,12 @@ export function ContentProvider({ children }: { children: ReactNode }) {
   // Trimite content.json / products.json către save.php aflat pe hosting,
   // care scrie fișierele în rădăcina site-ului (vezi public/save.php).
   const publishJsonFile = async (file: 'content.json' | 'products.json', data: unknown) => {
+    const active = getCmsSession()
+    if (!active) throw new Error('Sesiune inexistentă — autentifică-te din nou.')
     const res = await fetch('/save.php', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ key: ADMIN_PASSWORD, file, data }),
+      body: JSON.stringify({ token: active.token, file, data }),
     })
     if (res.ok) return
     let detail = `HTTP ${res.status}`
@@ -355,6 +365,7 @@ export function ContentProvider({ children }: { children: ReactNode }) {
   return (
     <ContentContext.Provider value={{
       isAdmin,
+      currentUser: session ? { user: session.user, name: session.name } : null,
       editMode,
       setEditMode,
       login,
@@ -449,7 +460,7 @@ export function EditableImage({ id, src, alt = '', className }: { id: string; sr
 }
 
 export function AdminBar() {
-  const { isAdmin, editMode, setEditMode, draftCount, productsDraftCount, exportJson, discardDraft, publishAll, publishing, logout } = useContent()
+  const { isAdmin, currentUser, editMode, setEditMode, draftCount, productsDraftCount, exportJson, discardDraft, publishAll, publishing, logout } = useContent()
   if (!isAdmin) return null
 
   return (
@@ -461,7 +472,9 @@ export function AdminBar() {
       >
         {editMode ? 'Editare: ON' : 'Editare: OFF'}
       </button>
-      <span className="cms-bar-info">{draftCount} texte · {productsDraftCount} produse în draft</span>
+      <span className="cms-bar-info">
+        {draftCount} texte · {productsDraftCount} produse în draft{currentUser ? ` · ${currentUser.name}` : ''}
+      </span>
       <button
         type="button"
         className="cms-bar-btn cms-bar-btn--publish"

@@ -35,6 +35,7 @@ const TermsPage          = lazy(() => import('./components/TermsPage.tsx'))
 const PrivacyPage        = lazy(() => import('./components/PrivacyPage.tsx'))
 const CookiePage         = lazy(() => import('./components/CookiePage.tsx'))
 const AdminPage          = lazy(() => import('./components/AdminPage.tsx'))
+const AdminLogsPage      = lazy(() => import('./components/AdminLogsPage.tsx'))
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -67,6 +68,7 @@ createRoot(document.getElementById('root')!).render(
           <Route path="/confidentialitate" element={<PrivacyPage />} />
           <Route path="/politica-cookieuri" element={<CookiePage />} />
           <Route path="/admin" element={<AdminPage />} />
+          <Route path="/admin/loguri" element={<AdminLogsPage />} />
         </Routes>
       </Suspense>
       <CookieConsent />

@@ -404,3 +404,75 @@
   font-size: 0.72rem;
   color: #718096;
 }
+
+/* -- Jurnal de activitate -- */
+.admin-log-toolbar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 16px 0;
+}
+
+.admin-log-toolbar .admin-submit {
+  padding: 10px 18px;
+  font-size: 14px;
+}
+
+.admin-logs-scroll {
+  overflow-x: auto;
+}
+
+.admin-logs {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.admin-logs th,
+.admin-logs td {
+  border-bottom: 1px solid #e2e8f0;
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.admin-logs th {
+  background: #f7fafc;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #718096;
+  white-space: nowrap;
+}
+
+.admin-logs-date {
+  white-space: nowrap;
+}
+
+.admin-log-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #e6fffa;
+  color: #0f766e;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.admin-log-badge--bad {
+  background: #fff5f5;
+  color: #c53030;
+}
+
+.admin-logs-empty {
+  color: #718096;
+  font-size: 0.9rem;
+  margin: 16px 0;
+}
+
+.admin-note {
+  font-size: 0.9rem;
+  color: #4a5568;
+  margin: 8px 0 16px;
+}

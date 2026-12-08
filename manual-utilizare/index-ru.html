@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Руководство пользователя — Панель администратора RSistems</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #1a202c;
+    background: #f7fafc;
+    line-height: 1.6;
+  }
+  .cover {
+    background: linear-gradient(135deg, #0f766e, #0d9488);
+    color: #fff;
+    padding: 60px 24px;
+    text-align: center;
+  }
+  .cover h1 { font-size: 2rem; margin-bottom: 8px; }
+  .cover p { opacity: .9; }
+  .container { max-width: 860px; margin: 0 auto; padding: 32px 24px 64px; }
+  h2 {
+    font-size: 1.4rem;
+    color: #0f766e;
+    margin: 48px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #99f6e4;
+  }
+  h2:first-child { margin-top: 0; }
+  h3 { font-size: 1.05rem; margin: 20px 0 8px; }
+  p, li { font-size: .95rem; color: #2d3748; }
+  ol, ul { padding-left: 24px; margin: 8px 0 16px; }
+  li { margin-bottom: 6px; }
+  code {
+    background: #edf2f7;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: .85em;
+    color: #c53030;
+  }
+  .shot {
+    margin: 20px 0;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,.06);
+  }
+  .shot img { display: block; width: 100%; }
+  .shot figcaption {
+    padding: 10px 14px;
+    font-size: .82rem;
+    color: #718096;
+    border-top: 1px solid #edf2f7;
+  }
+  .legend {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin: 10px 0;
+  }
+  .num {
+    flex-shrink: 0;
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: #e11d48;
+    color: #fff;
+    font-weight: 700;
+    font-size: .85rem;
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 1px;
+  }
+  .note {
+    background: #fffbeb;
+    border-left: 4px solid #f59e0b;
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin: 16px 0;
+    font-size: .9rem;
+  }
+  .tip {
+    background: #f0fdfa;
+    border-left: 4px solid #0d9488;
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin: 16px 0;
+    font-size: .9rem;
+  }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: .9rem; }
+  th, td { border: 1px solid #e2e8f0; padding: 8px 12px; text-align: left; }
+  th { background: #f0fdfa; }
+  .contact {
+    margin: 40px 0 0;
+    padding: 28px 24px;
+    background: #fef2f2;
+    border: 3px solid #dc2626;
+    border-radius: 12px;
+    text-align: center;
+    break-inside: avoid;
+  }
+  .contact p {
+    color: #991b1b;
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .contact .phone {
+    display: inline-block;
+    color: #dc2626;
+    font-size: 2.8rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+  }
+  @media print {
+    body { background: #fff; }
+    .shot { break-inside: avoid; }
+    h2 { break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>Руководство пользователя — Панель администратора</h1>
+  <p>RSistems · Редактирование текстов, изображений и товаров каталога</p>
+</div>
+
+<div class="container">
+
+  <h2>1. Как работает система</h2>
+  <p>На сайте есть простая панель администратора, которая работает без отдельного сервера. Рабочий процесс:</p>
+  <ol>
+    <li>Войдите на страницу <code>/admin</code> с паролем администратора.</li>
+    <li>Включите режим <strong>«Редактирование»</strong> и меняйте тексты/изображения прямо на страницах сайта.</li>
+    <li>Изменения автоматически сохраняются в <strong>локальный черновик</strong> (в вашем браузере) — посетители их пока НЕ видят.</li>
+    <li>Когда всё готово, нажмите <strong>«✅ Опубликовать на сайте»</strong> — панель сама отправит <code>content.json</code> и <code>products.json</code> на хостинг.</li>
+    <li>Все посетители сразу видят изменения.</li>
+  </ol>
+  <div class="note">
+    <strong>Важно:</strong> опубликованные изменения сразу попадают на сервер, а локальные черновики очищаются автоматически. Если публикация не удалась (например, на localhost), используйте запасной вариант: <strong>«Экспорт content.json»</strong> → загрузите файл на хостинг через cPanel.
+  </div>
+
+  <h2>2. Вход в админ-панель</h2>
+  <p>Перейдите по адресу <code>https://rsistems.ro/admin</code> (или <code>localhost:5173/admin</code> во время разработки).</p>
+
+  <figure class="shot">
+    <img src="img/01-admin-login.png" alt="Страница входа в админ-панель">
+    <figcaption>Страница /admin — форма входа</figcaption>
+  </figure>
+
+  <div class="legend"><span class="num">1</span><p>Введите <strong>пароль администратора</strong>.</p></div>
+  <div class="legend"><span class="num">2</span><p>Нажмите <strong>«Войти»</strong>.</p></div>
+
+  <h3>Блокировка при неверных попытках</h3>
+  <p>Для защиты от подбора пароля после каждой неверной попытки форма временно блокируется:</p>
+  <table>
+    <tr><th>Неверных попыток подряд</th><th>Время блокировки</th></tr>
+    <tr><td>1 – 2</td><td>10 секунд</td></tr>
+    <tr><td>3 – 4</td><td>5 минут</td></tr>
+    <tr><td>5 и более</td><td>10 часов</td></tr>
+  </table>
+  <p>После успешного входа счётчик сбрасывается. Блокировка сохраняется, даже если закрыть браузер.</p>
+
+  <h2>3. Панель администратора</h2>
+  <p>После входа в нижней части <strong>каждой страницы</strong> появляется чёрная панель — она видна только вам, не посетителям.</p>
+
+  <figure class="shot">
+    <img src="img/04-admin-bar.png" alt="Панель администратора">
+    <figcaption>Панель администратора внизу страницы</figcaption>
+  </figure>
+
+  <div class="legend"><span class="num">1</span><p><strong>«Редактирование: OFF/ON»</strong> — включает/выключает режим редактирования.</p></div>
+  <p>Панель также показывает:</p>
+  <ul>
+    <li><strong>Счётчик черновика</strong> — сколько текстов и товаров изменено, но ещё не опубликовано</li>
+    <li><strong>«✅ Опубликовать на сайте»</strong> — одним нажатием отправляет изменения на хостинг</li>
+    <li><strong>«Экспорт content.json»</strong> — скачивает изменения текстов (запасной вариант)</li>
+    <li><strong>«Отменить черновик»</strong> — удаляет все неопубликованные изменения текстов</li>
+    <li><strong>«Выход»</strong> — выход из админ-панели</li>
+  </ul>
+
+  <h2>4. Редактирование текстов</h2>
+  <p>При включённом режиме <strong>«Редактирование: ON»</strong> все редактируемые тексты обведены пунктирной бирюзовой линией. <strong>Нажмите прямо на текст</strong> и печатайте — как в документе. Изменение сохраняется автоматически, когда вы кликаете в другое место.</p>
+
+  <figure class="shot">
+    <img src="img/05-edit-mode.png" alt="Режим редактирования включён">
+    <figcaption>Редактирование ON — редактируемые тексты обведены пунктиром</figcaption>
+  </figure>
+
+  <div class="legend"><span class="num">1</span><p>Редактируемый текст — нажмите на него и печатайте прямо там.</p></div>
+  <div class="legend"><span class="num">2</span><p>Кнопка <strong>«Редактирование: ON»</strong> — нажмите её снова, чтобы выключить редактирование.</p></div>
+
+  <div class="tip">
+    <strong>Бонус:</strong> пока редактирование включено, ссылки и кнопки на странице отключены — можно кликнуть по тексту внутри кнопки и не перейти на другую страницу.
+  </div>
+
+  <h3>Какие страницы можно редактировать</h3>
+  <ul>
+    <li>Главная страница (все секции, FAQ, статистика)</li>
+    <li>Цены, О нас, Демо, Интеграции, Front of House</li>
+    <li>Все отраслевые страницы (ресторан, кафе, бар, фаст-фуд, доставка, банкетный зал)</li>
+    <li>Блог + каждая статья</li>
+    <li>Магазин и страницы товаров (название, описание, цена, статус наличия)</li>
+    <li>Юридические страницы (Условия, Конфиденциальность, Cookie), меню и футер</li>
+  </ul>
+
+  <h2>5. Редактирование изображений</h2>
+  <p>При «Редактирование: ON» поверх редактируемых изображений в углу появляется кнопка с карандашом <strong>✎</strong>.</p>
+
+  <figure class="shot">
+    <img src="img/06-edit-image.png" alt="Редактирование изображения">
+    <figcaption>Кнопка ✎ для замены изображения</figcaption>
+  </figure>
+
+  <div class="legend"><span class="num">1</span><p>Нажмите <strong>✎</strong> → откроется окно → введите путь к новому изображению (например, <code>/img/foto-noua.png</code>) или полную ссылку <code>https://…</code>.</p></div>
+
+  <div class="note">
+    <strong>Внимание:</strong> в админке меняется только <em>ссылка</em> на изображение (путь). Сам файл изображения нужно отдельно загрузить на хостинг в папку <code>img/</code>. Если путь не соответствует реальному файлу, на сайте появится битое изображение.
+  </div>
+
+  <h2>6. Управление товарами каталога</h2>
+  <p>На странице <code>/admin</code> под карточкой «Управление контентом» находится карточка <strong>«Товары (каталог)»</strong> — прокрутите вниз.</p>
+
+  <figure class="shot">
+    <img src="img/03-admin-products.png" alt="Раздел товаров в админке">
+    <figcaption>Карточка «Товары (каталог)» в /admin</figcaption>
+  </figure>
+
+  <div class="legend"><span class="num">1</span><p><strong>Форма «Добавить новый товар»</strong> — заполните поля и нажмите «Добавить товар».</p></div>
+  <div class="legend"><span class="num">2</span><p><strong>«Удалить»</strong> в строке товара — помечает товар как удалённый (его можно восстановить).</p></div>
+
+  <h3>Поля товара</h3>
+  <table>
+    <tr><th>Поле</th><th>Обязательно?</th><th>Примечания</th></tr>
+    <tr><td>Название товара</td><td>Да</td><td>Адрес страницы создаётся автоматически из названия</td></tr>
+    <tr><td>Категория</td><td>Да</td><td>Выбор из списка существующих категорий</td></tr>
+    <tr><td>Цена</td><td>Нет</td><td>Оставьте пустым → на сайте будет «Цена по запросу»</td></tr>
+    <tr><td>Статус наличия</td><td>Нет</td><td>В наличии / Нет в наличии / без статуса</td></tr>
+    <tr><td>Изображение</td><td>Нет</td><td>Ссылка, путь <code>/img/…</code> или перетаскивание файла</td></tr>
+    <tr><td>Описание</td><td>Нет</td><td>Отображается на странице товара</td></tr>
+  </table>
+
+  <h3>Перетаскивание изображения</h3>
+  <p>Можно перетащить файл изображения с компьютера прямо на поле «Изображение» — путь заполнится автоматически: <code>/img/имя-файла</code>. Затем файл нужно вручную загрузить на хостинг в папку <code>img/</code>.</p>
+
+  <figure class="shot">
+    <img src="img/03b-admin-products-export.png" alt="Экспорт товаров">
+    <figcaption>Кнопки экспорта/импорта для товаров</figcaption>
+  </figure>
+
+  <div class="legend"><span class="num">3</span><p><strong>«Экспорт products.json»</strong> — скачивает каталог с вашими изменениями.</p></div>
+  <div class="legend"><span class="num">4</span><p><strong>«Отменить черновик товаров»</strong> — отменяет все неопубликованные добавления/удаления.</p></div>
+
+  <h3>Удаление и восстановление</h3>
+  <ul>
+    <li><strong>Удалить</strong> — товар помечается как удалённый; он исчезает из вашего предпросмотра, но остаётся в списке с меткой «удалён».</li>
+    <li><strong>Восстановить</strong> — отменяет удаление (работает и для товаров, удалённых в предыдущем экспорте).</li>
+    <li>Добавленные товары отображаются в списке с меткой «новый».</li>
+  </ul>
+
+  <h2>7. Редактирование существующих товаров (цена, название, изображение)</h2>
+  <p>Существующие товары редактируются прямо на их страницах с «Редактирование: ON» — так же, как любой текст:</p>
+
+  <figure class="shot">
+    <img src="img/07-magazin-edit.png" alt="Редактирование товара в магазине">
+    <figcaption>Страница /magazin с включённым редактированием</figcaption>
+  </figure>
+
+  <div class="legend"><span class="num">1</span><p>Клик по <strong>цене</strong> → введите новую цену (или «Цена по запросу»).</p></div>
+  <div class="legend"><span class="num">2</span><p>Кнопка <strong>✎</strong> → меняет изображение товара.</p></div>
+
+  <h2>8. Публикация изменений</h2>
+  <h3>Вариант A — автоматически (рекомендуется)</h3>
+  <ol>
+    <li>В нижней панели администратора или в карточке на странице <code>/admin</code> нажмите <strong>«✅ Опубликовать на сайте»</strong>.</li>
+    <li>Панель сама передаёт <code>content.json</code> и <code>products.json</code> на сервер и очищает локальные черновики.</li>
+    <li>Готово — все посетители видят изменения (при первом обновлении может потребоваться Ctrl+F5).</li>
+  </ol>
+
+  <h3>Вариант B — вручную (запасной)</h3>
+  <ol>
+    <li>В панели администратора: <strong>«Экспорт content.json»</strong> — скачивается файл со всеми изменёнными текстами.</li>
+    <li>В карточке «Товары»: <strong>«Экспорт products.json»</strong> — скачивается каталог (только если вы меняли товары).</li>
+    <li>Откройте панель хостинга (cPanel / FTP) и загрузите файлы в <strong>корень сайта</strong>, заменив существующие.</li>
+    <li>Если есть новые изображения: загрузите их в папку <code>img/</code>.</li>
+    <li>Готово — все посетители видят изменения (при первом обновлении может потребоваться Ctrl+F5).</li>
+  </ol>
+
+  <h3>Импорт (продолжение на другом компьютере)</h3>
+  <p>Кнопки «Импорт content.json» / «Импорт products.json» загружают ранее сохранённый черновик — полезно, если вы хотите продолжить редактирование на другом компьютере или в другом браузере.</p>
+
+  <h2>9. Что НЕЛЬЗЯ сделать из админки</h2>
+  <ul>
+    <li>Загружать файлы (изображения загружаются на хостинг отдельно)</li>
+    <li>Добавлять/удалять страницы или менять структуру сайта</li>
+    <li>Редактировать из нескольких браузеров одновременно — черновик привязан к текущему браузеру</li>
+  </ul>
+
+  <div class="note">
+    <strong>Безопасность:</strong> пароль администратора хранится на стороне клиента — он ограничивает обычный доступ, но не является настоящей серверной защитой. Не используйте этот же пароль для важных аккаунтов.
+  </div>
+
+  <div class="contact">
+    <p>Если возникли проблемы или есть вопросы — звоните:</p>
+    <a class="phone" href="tel:067524390">067524390</a>
+  </div>
+
+</div>
+</body>
+</html>

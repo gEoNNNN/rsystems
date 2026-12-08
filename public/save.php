@@ -1,12 +1,14 @@
 <?php
 /**
  * save.php — endpoint de publicare pentru CMS-ul RSistems.
- * Primește POST JSON { key, file, data } din panoul de administrare
+ * Primește POST JSON { token, file, data } din panoul de administrare
  * și scrie content.json / products.json în rădăcina site-ului.
  *
  * Ex. POST https://rsistems.ro/save.php
- *     {"key":"...","file":"content.json","data":{"hero-title":"..."}}
+ *     {"token":"...","file":"content.json","data":{"hero-title":"..."}}
  */
+
+require __DIR__ . '/cms-auth.php';
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
@@ -18,18 +20,13 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-// 2. Cheie de publicare — aceeași valoare cu parola de admin din panou
-$KEY = 'rs2026adminpass@';
-
+// 2. Token de sesiune valid (obținut la login)
 $raw = file_get_contents('php://input');
 $req = json_decode($raw, true);
-if (
-    !is_array($req)
-    || !isset($req['key'], $req['file'], $req['data'])
-    || !hash_equals($KEY, (string) $req['key'])
-) {
+$session = is_array($req) ? cms_session((string) ($req['token'] ?? '')) : null;
+if ($session === null || !isset($req['file'], $req['data'])) {
     http_response_code(401);
-    echo json_encode(['ok' => false, 'error' => 'Cheie invalidă sau cerere incompletă']);
+    echo json_encode(['ok' => false, 'error' => 'Sesiune expirată. Autentifică-te din nou.']);
     exit;
 }
 
@@ -78,6 +75,16 @@ if (@file_put_contents($tmp, $json . "\n") === false || !@rename($tmp, $target))
     http_response_code(500);
     echo json_encode(['ok' => false, 'error' => 'Nu s-a putut scrie fișierul pe server (permisiuni folder?)']);
     exit;
+}
+
+if ($file === 'products.json') {
+    cms_log(
+        $session['user'],
+        'publish',
+        'Produse: ' . count($data['added']) . ' adăugate, ' . count($data['deleted']) . ' șterse'
+    );
+} else {
+    cms_log($session['user'], 'publish', 'Texte: ' . count($data) . ' câmpuri');
 }
 
 echo json_encode(['ok' => true, 'file' => $file, 'bytes' => strlen($json) + 1]);

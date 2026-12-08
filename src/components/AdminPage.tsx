@@ -5,6 +5,7 @@ import Header from './Header'
 import Footer from './Footer'
 import SEO from './SEO'
 import { useContent, type StoredProduct } from './ContentContext'
+import { fetchCmsLogs, LOG_ACTION_LABELS, type LogEntry } from './cmsLogs'
 import { CATEGORY_MAP, ACTIVE_CATEGORY_SLUGS } from './productsData'
 
 function slugify(text: string): string {
@@ -26,6 +27,7 @@ function fileNameToPath(name: string): string {
 function AdminPage() {
   const {
     isAdmin,
+    currentUser,
     login,
     logout,
     editMode,
@@ -49,29 +51,37 @@ function AdminPage() {
     publishing,
   } = useContent()
 
+  const [user, setUser] = useState('')
   const [pass, setPass] = useState('')
   const [error, setError] = useState('')
   const [info, setInfo] = useState('')
-  const [lockedUntil, setLockedUntil] = useState(() => {
-    try {
-      const parsed = JSON.parse(localStorage.getItem('rsistems.cms.loginAttempts') ?? 'null')
-      return typeof parsed?.lockedUntil === 'number' ? parsed.lockedUntil : 0
-    } catch {
-      return 0
-    }
-  })
-  const [now, setNow] = useState(Date.now())
-
-  useEffect(() => {
-    if (lockedUntil <= Date.now()) return
-    const t = setInterval(() => setNow(Date.now()), 1000)
-    return () => clearInterval(t)
-  }, [lockedUntil])
-
-  const remainingMs = Math.max(0, lockedUntil - now)
-  const locked = remainingMs > 0
+  const [loggingIn, setLoggingIn] = useState(false)
+  const [recentLogs, setRecentLogs] = useState<LogEntry[]>([])
+  const [logsError, setLogsError] = useState('')
+  const [logsLoading, setLogsLoading] = useState(true)
   const fileRef = useRef<HTMLInputElement>(null)
   const productsFileRef = useRef<HTMLInputElement>(null)
+
+  useEffect(() => {
+    if (!isAdmin) return
+    let cancelled = false
+
+    fetchCmsLogs()
+      .then(list => {
+        if (cancelled) return
+        setRecentLogs(list.slice(0, 10))
+        setLogsError('')
+      })
+      .catch(err => {
+        if (cancelled) return
+        setLogsError(err instanceof Error ? err.message : 'Eroare la încărcarea logurilor.')
+      })
+      .finally(() => {
+        if (!cancelled) setLogsLoading(false)
+      })
+
+    return () => { cancelled = true }
+  }, [isAdmin])
 
   const [newProduct, setNewProduct] = useState({
     title: '',
@@ -86,24 +96,19 @@ function AdminPage() {
 
   const allProducts = getAdminProducts(ACTIVE_CATEGORY_SLUGS)
 
-  const formatRemaining = (ms: number) => {
-    const s = Math.ceil(ms / 1000)
-    if (s < 60) return `${s} sec`
-    const m = Math.ceil(s / 60)
-    if (m < 60) return `${m} min`
-    return `${Math.ceil(m / 60)} h`
-  }
-
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault()
-    const res = login(pass)
-    if (res.ok) return
-    if (res.lockedUntil > Date.now()) {
-      setLockedUntil(res.lockedUntil)
-      setNow(Date.now())
-      setError(`Prea multe încercări greșite. Încearcă din nou peste ${formatRemaining(res.lockedUntil - Date.now())}.`)
-    } else {
-      setError('Parolă incorectă.')
+    setError('')
+    setLoggingIn(true)
+    try {
+      const res = await login(user, pass)
+      if (res.ok) {
+        setPass('')
+      } else {
+        setError(res.error)
+      }
+    } finally {
+      setLoggingIn(false)
     }
   }
 
@@ -137,6 +142,9 @@ function AdminPage() {
     try {
       await publishAll()
       setInfo('✅ Publicat pe site! Modificările sunt vizibile acum pentru toți vizitatorii. Draft-urile locale au fost golite.')
+      fetchCmsLogs()
+        .then(list => { setRecentLogs(list.slice(0, 10)); setLogsError('') })
+        .catch(() => {})
       // Verificăm ce s-a salvat pe host (dublu control anti-cache)
       setTimeout(() => {
         fetch(`/content.json?v=${Date.now()}`, { cache: 'no-store' })
@@ -201,20 +209,34 @@ function AdminPage() {
               <form className="admin-login-form" onSubmit={handleLogin}>
                 <input
                   className="admin-login-input"
+                  type="text"
+                  placeholder="Utilizator"
+                  value={user}
+                  onChange={e => { setUser(e.target.value); setError('') }}
+                  autoComplete="username"
+                  disabled={loggingIn}
+                />
+                <input
+                  className="admin-login-input"
                   type="password"
-                  placeholder="Parolă administrator"
+                  placeholder="Parolă"
                   value={pass}
                   onChange={e => { setPass(e.target.value); setError('') }}
                   autoComplete="current-password"
-                  disabled={locked}
+                  disabled={loggingIn}
                 />
-                {locked && <span className="admin-login-error">Blocat — reîncearcă peste {formatRemaining(remainingMs)}.</span>}
-                {error && !locked && <span className="admin-login-error">{error}</span>}
-                <button type="submit" className="admin-submit" disabled={locked}>Autentificare</button>
+                {error && <span className="admin-login-error">{error}</span>}
+                <button type="submit" className="admin-submit" disabled={loggingIn}>
+                  {loggingIn ? 'Se verifică…' : 'Autentificare'}
+                </button>
               </form>
             </>
           ) : (
             <>
+              <p className="admin-note">
+                Conectat ca <strong>{currentUser?.name}</strong> ({currentUser?.user}) ·{' '}
+                <Link to="/admin/loguri">Vezi jurnalul de activitate</Link>
+              </p>
               <div className="admin-stats">
                 <div className="admin-stat">
                   <div className="admin-stat-num">{draftCount}</div>
@@ -396,6 +418,52 @@ function AdminPage() {
               <button className="admin-submit admin-submit--danger" onClick={discardProductsDraft}>
                 Renunță la draft produse ({productsDraftCount})
               </button>
+            </div>
+          </div>
+        )}
+
+        {isAdmin && (
+          <div className="admin-card">
+            <h1>Jurnal de activitate</h1>
+            <p className="admin-note">Ultimele 10 acțiuni: autentificări, deconectări și publicări.</p>
+
+            {logsError && <span className="admin-login-error">{logsError}</span>}
+            {logsLoading && !logsError && <p className="admin-logs-empty">Se încarcă…</p>}
+            {!logsLoading && !logsError && recentLogs.length === 0 && (
+              <p className="admin-logs-empty">Nu există încă activitate înregistrată.</p>
+            )}
+
+            {recentLogs.length > 0 && (
+              <div className="admin-logs-scroll">
+                <table className="admin-logs">
+                  <thead>
+                    <tr>
+                      <th>Data</th>
+                      <th>Utilizator</th>
+                      <th>Acțiune</th>
+                      <th>Detalii</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {recentLogs.map((entry, i) => (
+                      <tr key={`${entry.time}-${i}`}>
+                        <td className="admin-logs-date">{new Date(entry.time).toLocaleString('ro-RO')}</td>
+                        <td>{entry.user}</td>
+                        <td>
+                          <span className={`admin-log-badge${entry.action === 'login-fail' ? ' admin-log-badge--bad' : ''}`}>
+                            {LOG_ACTION_LABELS[entry.action] ?? entry.action}
+                          </span>
+                        </td>
+                        <td>{entry.details}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+
+            <div className="admin-log-toolbar">
+              <Link to="/admin/loguri" className="admin-back">Vezi toate logurile →</Link>
             </div>
           </div>
         )}
